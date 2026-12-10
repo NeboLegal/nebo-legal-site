@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Founders Handbook | Nebo Legal</title>
+    <meta name="description" content="Straight answers to the legal questions startup founders ask, from formation to Series A: founder stock and 83(b), QSBS, option pools, SAFEs, NVCA documents, governance, and more." />
+    <link rel="canonical" href="https://nebo.legal/handbook/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      /* Founders Handbook: page styles layered on the site's style.css */
+      .hb-hero { padding: 150px 0 48px; border-bottom: 1px solid var(--line); }
+      .hb-hero .h1 { max-width: 22ch; margin-bottom: 20px; }
+      .hb-kicker { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--navy); margin-bottom: 20px; }
+      .hb-tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-top: 36px; }
+      .hb-search { flex: 1 1 300px; max-width: 520px; display: grid; gap: 8px; font-size: .9rem; font-weight: 500; color: var(--navy); }
+      .hb-search input { font: inherit; font-size: 16px; padding: 14px 18px; border: 1px solid #7D8597; border-radius: 10px; background: var(--surface); color: var(--text); }
+      .hb-stages { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hb-stages button { min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 60px; background: var(--surface); color: var(--navy); font: 500 15px 'Outfit', sans-serif; cursor: pointer; }
+      .hb-stages button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .hb-stages small { font-size: 12px; opacity: .8; margin-left: 6px; }
+      .hb-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; padding: 48px 0 110px; }
+      .hb-ch { margin-bottom: 56px; }
+      .hb-ch > .h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); margin-bottom: 6px; }
+      .hb-ch > p { color: var(--text-light); margin-bottom: 18px; }
+      .hb-list { border-top: 1px solid var(--line); }
+      .hb-item { border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+      .hb-ch { scroll-margin-top: 100px; }
+      .hb-link, .hb-item summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 0; text-decoration: none; cursor: pointer; list-style: none; }
+      .hb-item summary::-webkit-details-marker { display: none; }
+      .hb-t { font-weight: 500; font-size: 1.05rem; color: var(--navy); }
+      .hb-d { grid-column: 1; color: var(--text-light); font-size: .95rem; line-height: 1.55; }
+      .hb-tag { grid-column: 2; grid-row: 1; align-self: start; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-light); white-space: nowrap; padding-top: 3px; }
+      .hb-tag.new { color: var(--navy); }
+      .hb-link:hover .hb-t, .hb-item summary:hover .hb-t { text-decoration: underline; text-underline-offset: 4px; }
+      .hb-item summary .hb-tag::after { content: " +"; }
+      .hb-item[open] summary .hb-tag::after { content: " −"; }
+      .hb-more { padding: 0 0 28px; max-width: 68ch; }
+      .hb-more ul { list-style: disc; padding-left: 22px; margin: 0; }
+      .hb-more li { margin-bottom: 10px; line-height: 1.6; }
+      .hb-src { margin-top: 16px; font-size: .9rem; color: var(--text-light); }
+      .hb-src a, .hb-more a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+      .hb-calc { margin: 18px 0 4px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+      .hb-calc .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+      .hb-calc label { flex: 1 1 220px; display: grid; gap: 6px; font-size: .9rem; font-weight: 500; color: var(--navy); }
+      .hb-calc input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #7D8597; border-radius: 8px; }
+      .hb-ghost { min-height: 48px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 60px; background: transparent; color: var(--navy); font: 500 15px 'Outfit', sans-serif; cursor: pointer; }
+      .hb-out { margin-top: 14px; }
+      .hb-out .when { font: 500 1.5rem 'Playfair Display', Georgia, serif; color: var(--navy); }
+      .hb-out .note { font-size: .9rem; color: var(--text-light); }
+      .hb-warn { color: #A3341F; font-weight: 500; }
+      .hb-side { position: sticky; top: 110px; align-self: start; display: grid; gap: 20px; }
+      .hb-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+      .hb-box h2 { font: 500 1.15rem 'Outfit', sans-serif; color: var(--navy); margin-bottom: 4px; }
+      .hb-next { font-size: .9rem; color: var(--text-light); }
+      .hb-next b { color: var(--navy); font-weight: 500; }
+      .hb-bar { height: 8px; background: var(--bg-alt); border-radius: 8px; overflow: hidden; margin: 14px 0 8px; }
+      .hb-bar i { display: block; height: 100%; width: 0; background: var(--navy); transition: width .2s; }
+      .hb-chk { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 8px 0; font-size: .95rem; line-height: 1.45; cursor: pointer; }
+      .hb-chk input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--navy); flex: none; }
+      .hb-chk input:checked + span { color: var(--text-light); text-decoration: line-through; }
+      .hb-cta { display: block; text-align: center; }
+      .hb-box { box-shadow: 0 5px 0 var(--navy); border: 2px solid var(--navy); }
+      .hb-ckswitch { display: flex; gap: 6px; margin: 10px 0 8px; }
+      .hb-ckswitch button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 60px; background: var(--surface); color: var(--navy); font: 500 13px 'Outfit', sans-serif; cursor: pointer; }
+      .hb-ckswitch button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .hb-chk { border-radius: 8px; padding: 8px 8px; margin: 0 -8px; }
+      .hb-chk:hover { background: var(--bg-alt); }
+      .hb-chk input { width: 22px; height: 22px; }
+      @keyframes hbpop { 0% { box-shadow: 0 0 0 0 rgba(12,29,51,.35); } 100% { box-shadow: 0 0 0 12px rgba(12,29,51,0); } }
+      .hb-chk.pop { animation: hbpop .45s ease-out; }
+      @media (prefers-reduced-motion: reduce) { .hb-chk.pop { animation: none; } }
+      .hb-fine { font-size: .85rem; color: var(--text-light); }
+      .hb-item[hidden], .hb-ch[hidden], .hb-none[hidden] { display: none; }
+      .hb-none { color: var(--text-light); padding: 24px 0; }
+      .hb-item :focus-visible, .hb-link:focus-visible, .hb-stages button:focus-visible, .hb-ghost:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+
+      /* Light graph paper behind the page */
+      .hb-paper { background-color: var(--bg); background-image: linear-gradient(rgba(12,29,51,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(12,29,51,.075) 1px, transparent 1px), linear-gradient(rgba(12,29,51,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(12,29,51,.035) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+      .hb-hero { border-bottom-color: rgba(12,29,51,.12); }
+      .hb-list { background: rgba(250,250,247,.92); border-radius: 0 0 8px 8px; }
+      .hb-ch > p { background: rgba(250,250,247,.85); display: inline-block; }
+      /* Hero: napkin vs clean cap table */
+      .hb-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+      .ba { position: relative; height: 380px; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-md); touch-action: pan-y; --x: 55%; }
+      .ba .side { position: absolute; inset: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+      .ba .before { background: #FDFBF3; color: #2A2A2A; font-family: 'Caveat', cursive; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+      .ba .tag { align-self: flex-start; font: 600 .72rem 'Outfit', sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 60px; background: var(--navy); color: #fff; }
+      .ba .before .tag { background: #6B4A12; }
+      .ba .after .tag { align-self: flex-end; }
+      .nap { font-size: 1.55rem; line-height: 1.3; } .nap s { opacity: .55; } .nap .q { color: #A3341F; }
+      .ct { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .ct th { text-align: left; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-light); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+      .ct td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+      .ct td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .chip { display: inline-block; font-size: .75rem; padding: 2px 9px; border-radius: 60px; background: var(--bg-alt); color: var(--navy); white-space: nowrap; }
+      .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; pointer-events: none; }
+      .ba .handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--navy); }
+      .ba .knob { position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 18px; box-shadow: 0 4px 12px rgba(12,29,51,.25); }
+      .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+      .ba input:focus-visible + .handle .knob { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .ba-cap { font-size: .85rem; color: var(--text-light); margin-top: 10px; }
+      /* Chapter strips */
+      .hb-strips { display: flex; gap: 12px; height: 300px; margin-top: 44px; }
+      .st { position: relative; flex: 1; border-radius: 20px; overflow: hidden; border: 2px solid var(--navy); box-shadow: 0 5px 0 var(--navy); color: var(--navy); text-decoration: none;
+        background-color: var(--c); background-image: linear-gradient(color-mix(in srgb, var(--k) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--k) 18%, transparent) 1px, transparent 1px); background-size: 16px 16px;
+        transition: flex-grow .4s cubic-bezier(.2,.8,.2,1), transform .15s, box-shadow .15s; }
+      .st svg { position: absolute; left: 50%; top: 22px; width: 84px; height: 84px; margin-left: -42px; transition: transform .3s; }
+      .st .v { position: absolute; left: 18px; bottom: 20px; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 1.15rem 'Outfit', sans-serif; white-space: nowrap; transition: opacity .2s; }
+      .st .o { position: absolute; left: 16px; right: 16px; bottom: 16px; opacity: 0; transition: opacity .2s; background: rgba(255,255,255,.94); border: 2px solid var(--navy); border-radius: 14px; padding: 12px 14px; }
+      .st .o b { display: block; font: 600 1.15rem 'Outfit', sans-serif; }
+      .st .o span { font-size: .9rem; color: #3D4657; }
+      .hb-strips:hover .st, .hb-strips:focus-within .st { flex-grow: 1; }
+      .hb-strips .st:hover, .hb-strips .st:focus-visible { flex-grow: 4; transform: translateY(-3px); box-shadow: 0 8px 0 var(--navy); }
+      .hb-strips .st:hover svg, .hb-strips .st:focus-visible svg { transform: rotate(-6deg) scale(1.05); }
+      .hb-strips .st:hover .o, .hb-strips .st:focus-visible .o { opacity: 1; transition-delay: .12s; }
+      .hb-strips .st:hover .v, .hb-strips .st:focus-visible .v { opacity: 0; }
+      .st:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+      .hb-ch > .h2 { display: flex; align-items: center; gap: 14px; }
+      .hb-ch > .h2::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--c, var(--line)); border: 2px solid var(--navy); }
+      /* Sticky notes */
+      .hb-note { position: relative; max-width: 440px; margin: 20px 0 4px; padding: 16px 18px 16px; background: #F7EBC9; color: #3D2E14; border-radius: 2px; transform: rotate(-1deg); box-shadow: 0 8px 18px rgba(12,29,51,.10); font-size: .95rem; line-height: 1.5; }
+      .hb-note::before { content: ""; position: absolute; top: -9px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: rgba(196,162,101,.45); transform: rotate(2deg); }
+      .hb-note b { display: block; font-weight: 600; margin-bottom: 2px; }
+      .hb-note.r { transform: rotate(1deg); }
+      @media (max-width: 1024px) { .hb-hero-grid { grid-template-columns: 1fr; gap: 36px; } .ba { max-width: 620px; } }
+      @media (max-width: 760px) { .hb-strips { flex-direction: column; height: auto; gap: 14px; } .st { flex: none; min-height: 96px; padding: 16px 16px 16px 92px; } .st svg { left: 14px; top: 50%; margin: -32px 0 0; width: 64px; height: 64px; } .st .v { display: none; } .st .o { position: static; opacity: 1; background: none; border: 0; padding: 0; } .hb-strips .st:hover { flex-grow: 0; transform: none; } .ba { height: 440px; } .nap { font-size: 1.3rem; } .ct th:nth-child(2), .ct td:nth-child(2) { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .st, .st .o, .st .v { transition: none; } }
+      @media (max-width: 960px) { .hb-body { grid-template-columns: 1fr; gap: 24px; } .hb-side { position: static; order: -1; } }
+      @media (max-width: 700px) { .hb-hero { padding: 120px 0 36px; } .hb-tag { grid-column: 1; grid-row: auto; padding-top: 0; } .hb-link, .hb-item summary { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header scrolled" id="site-header">
+      <div class="container">
+        <div class="nav-wrap">
+          <a class="brand" href="/" aria-label="Nebo Legal home">
+            <span class="brand-mark">Nebo</span><span class="brand-sub">Legal</span>
+          </a>
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/#services">Services</a>
+            <a href="/handbook/" aria-current="page">Handbook</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#approach">Approach</a>
+            <a href="/#about">About</a>
+            <a href="/#contact" class="btn btn-small btn-primary">Contact</a>
+          </nav>
+          <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="/#services" class="mobile-nav-link">Services</a>
+      <a href="/handbook/" class="mobile-nav-link">Handbook</a>
+      <a href="/blog/" class="mobile-nav-link">Blog</a>
+      <a href="/#approach" class="mobile-nav-link">Approach</a>
+      <a href="/#about" class="mobile-nav-link">About</a>
+      <a href="/#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <main class="hb-paper">
+      <section class="hb-hero">
+        <div class="container">
+          <div class="hb-hero-grid"><div>
+          <span class="hb-kicker">Founders Handbook</span>
+          <h1 class="h1">Straight answers to the legal questions founders actually ask.</h1>
+          <p class="lead">Short, practical pages from formation to Series A: what to do, what's market, and when to call a lawyer. Each page links to its sources so you can check them.</p>
+          </div>
+          <div>
+            <figure class="ba" id="ba">
+              <div class="side after">
+                <span class="tag">After: clean and fundable</span>
+                <table class="ct">
+                  <thead><tr><th>Holder</th><th>Shares</th><th>Owns</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Founder A</td><td class="n">4,000,000</td><td class="n">40.0%</td><td><span class="chip">Vesting · 83(b) filed</span></td></tr>
+                    <tr><td>Founder B</td><td class="n">4,000,000</td><td class="n">40.0%</td><td><span class="chip">Vesting · 83(b) filed</span></td></tr>
+                    <tr><td>Option pool</td><td class="n">1,950,000</td><td class="n">19.5%</td><td><span class="chip">Board approved</span></td></tr>
+                    <tr><td>Advisor</td><td class="n">50,000</td><td class="n">0.5%</td><td><span class="chip">Signed, vesting</span></td></tr>
+                    <tr><td>SAFE $250k</td><td class="n">—</td><td class="n">—</td><td><span class="chip">$8M post-money cap</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="side before" aria-hidden="true">
+                <span class="tag">Before: the napkin</span>
+                <div class="nap">
+                  <div>Me + Dana: 50/50? <span class="q">(she left in month 3??)</span></div>
+                  <div>Advisor: "2%" <span class="q">promised on Slack</span></div>
+                  <div>SAFE $250k, cap... <s>$6M</s> <s>$10M</s> ?</div>
+                  <div>Option pool: <span class="q">???</span></div>
+                  <div>83(b): <s>next week</s> <span class="q">missed?</span></div>
+                </div>
+              </div>
+              <input id="ba-range" type="range" min="0" max="100" value="55" aria-label="Compare a napkin cap table with a clean one" />
+              <div class="handle"><div class="knob" aria-hidden="true">⟷</div></div>
+            </figure>
+            <p class="ba-cap">Drag the divider: what a little legal housekeeping changes. Sample numbers.</p>
+          </div></div>
+          <div class="hb-tools">
+            <label class="hb-search">Search the handbook
+              <input id="hb-q" type="search" placeholder="83b, QSBS, side letter, ROFR" autocomplete="off" />
+            </label>
+            <div class="hb-stages" id="hb-stages" role="group" aria-label="Show topics for your stage">
+              <button type="button" data-stage="all" aria-pressed="true">All</button>
+              <button type="button" data-stage="formation" aria-pressed="false">Forming<small data-count="formation"></small></button>
+              <button type="button" data-stage="seed" aria-pressed="false">Pre-seed &amp; seed<small data-count="seed"></small></button>
+              <button type="button" data-stage="seriesA" aria-pressed="false">Series A<small data-count="seriesA"></small></button>
+            </div>
+          </div>
+          <nav class="hb-strips" aria-label="Chapters">
+            <a class="st" href="#forming" style="--c:#FFD25E;--k:#B07D00"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="40" y="30" width="60" height="80" rx="6" fill="#fff" stroke="#B07D00" stroke-width="5"/><path d="M52 52h36M52 66h36M52 80h22" stroke="#B07D00" stroke-width="5" stroke-linecap="round"/></svg><span class="v">Forming the company</span><span class="o"><b>Forming the company</b><span>Entity, founder stock, vesting, 83(b), QSBS</span></span></a>
+            <a class="st" href="#team" style="--c:#BFD4FF;--k:#2257C4"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="55" cy="50" r="14" fill="#fff" stroke="#2257C4" stroke-width="5"/><circle cx="88" cy="56" r="11" fill="#fff" stroke="#2257C4" stroke-width="5"/><path d="M32 100c4-18 42-18 46 0M70 100c3-13 32-13 34 0" fill="none" stroke="#2257C4" stroke-width="5" stroke-linecap="round"/></svg><span class="v">Team, advisors &amp; equity</span><span class="o"><b>Team, advisors &amp; equity</b><span>IP, contractors, advisors, 409A, options, pools</span></span></a>
+            <a class="st" href="#raising-seed" style="--c:#FFC9B8;--k:#C8441C"><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="84" rx="34" ry="12" fill="#fff" stroke="#C8441C" stroke-width="5"/><ellipse cx="70" cy="66" rx="34" ry="12" fill="#fff" stroke="#C8441C" stroke-width="5"/><ellipse cx="70" cy="48" rx="34" ry="12" fill="#fff" stroke="#C8441C" stroke-width="5"/></svg><span class="v">Raising pre-seed &amp; seed</span><span class="o"><b>Raising pre-seed &amp; seed</b><span>SAFEs, side letters, MFNs, board seats</span></span></a>
+            <a class="st" href="#series-a" style="--c:#C8EBD9;--k:#1E7A52"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M30 106h80" stroke="#1E7A52" stroke-width="5"/><rect x="40" y="76" width="14" height="30" fill="#fff" stroke="#1E7A52" stroke-width="5"/><rect x="63" y="58" width="14" height="48" fill="#fff" stroke="#1E7A52" stroke-width="5"/><rect x="86" y="36" width="14" height="70" fill="#fff" stroke="#1E7A52" stroke-width="5"/></svg><span class="v">Raising your Series A</span><span class="o"><b>Raising your Series A</b><span>NVCA documents, diligence, the pool shuffle</span></span></a>
+            <a class="st" href="#governance" style="--c:#E2D6FF;--k:#5B3FB0"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="44" y="36" width="44" height="20" rx="5" transform="rotate(-30 66 46)" fill="#fff" stroke="#5B3FB0" stroke-width="5"/><path d="M74 60l24 30" stroke="#5B3FB0" stroke-width="7" stroke-linecap="round"/><path d="M30 106h52" stroke="#5B3FB0" stroke-width="5" stroke-linecap="round"/></svg><span class="v">Governance</span><span class="o"><b>Governance</b><span>Co-founders, deadlock, secondaries, information rights</span></span></a>
+            <a class="st" href="#brand-ip" style="--c:#FFE3A8;--k:#A35F00"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M70 30l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#fff" stroke="#A35F00" stroke-width="5" stroke-linejoin="round"/></svg><span class="v">Brand, IP &amp; AI</span><span class="o"><b>Brand, IP &amp; AI</b><span>Trademarks and AI product issues</span></span></a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="container hb-body">
+        <div id="hb-chapters">
+
+          <section class="hb-ch" data-stage="formation" id="forming" style="--c:#FFD25E;--k:#B07D00">
+            <h2 class="h2">Forming the company</h2>
+            <p>Set it up once, set it up right: entity, founder stock, vesting and the elections that only exist in the first 30 days.</p>
+            <div class="hb-list">
+              <a class="hb-item hb-link" href="/blog/startup-legal-checklist.html"><span class="hb-t">Startup Legal Checklist for First-Time Founders</span><span class="hb-tag">Blog post</span><span class="hb-d">What to handle first as you form, hire, raise money, protect IP, and sign customers.</span></a>
+              <a class="hb-item hb-link" href="/blog/delaware-c-corp-vs-llc.html"><span class="hb-t">Delaware C-Corp vs LLC</span><span class="hb-tag">Blog post</span><span class="hb-d">Why venture investors prefer Delaware C-corporations, and when an LLC still makes sense.</span></a>
+              <a class="hb-item hb-link" href="/blog/delaware-flip-for-international-founders.html"><span class="hb-t">The Delaware Flip</span><span class="hb-tag">Blog post</span><span class="hb-d">How international founders redomicile into Delaware to raise US venture capital.</span></a>
+              <a class="hb-item hb-link" href="/blog/founder-equity-split.html"><span class="hb-t">Founder Equity Split</span><span class="hb-tag">Blog post</span><span class="hb-d">Splitting equity, vesting, control, contribution and documentation, settled early.</span></a>
+              <a class="hb-item hb-link" href="/blog/founder-vesting.html"><span class="hb-t">Founder Vesting Explained</span><span class="hb-tag">Blog post</span><span class="hb-d">Repurchase rights, cliffs, 83(b) elections and what investors expect.</span></a>
+
+              <details class="hb-item" id="founder-stock-83b" data-k="83b 83(b) election irs form 15620 deadline founder stock">
+                <summary><span class="hb-t">Founder stock and the 83(b)</span><span class="hb-tag new">New</span><span class="hb-d">Thirty days, no extensions, and it can now be filed online. Work out your deadline here.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>If your founder stock vests over time, an 83(b) election lets you pay tax on its value now, when it's usually worth almost nothing, instead of on each slice as it vests.</li>
+                    <li>File within 30 days of the day the shares are issued to you. There's no extension, and a missed election generally can't be fixed later.</li>
+                    <li>Since 2025 you can file IRS Form 15620 online, or mail the election with proof of mailing. Give the company a copy and keep your own.</li>
+                    <li>If day 30 lands on a weekend or legal holiday, the deadline moves to the next business day.</li>
+                  </ul>
+                  <div class="hb-calc">
+                    <div class="row">
+                      <label>Date you received your stock<input id="hb-date" placeholder="12/3/2026, Dec 3, or today" autocomplete="off" /></label>
+                      <button class="hb-ghost" id="hb-today" type="button">Use today</button>
+                    </div>
+                    <div class="hb-out" id="hb-out" aria-live="polite"></div>
+                  </div>
+                  <div class="hb-note"><b>Ask a lawyer when…</b>you're not sure when the shares were issued, or the 30 days may already have passed.</div>
+                  <p class="hb-src">Sources: <a href="https://www.law.cornell.edu/cfr/text/26/1.83-2">Treas. Reg. § 1.83-2</a> · <a href="https://www.law.cornell.edu/uscode/text/26/7503">26 U.S.C. § 7503</a> · <a href="https://www.irs.gov/pub/irs-pdf/f15620.pdf">IRS Form 15620</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="qsbs" data-k="qsbs 1202 qualified small business stock exclusion tax exit">
+                <summary><span class="hb-t">QSBS basics</span><span class="hb-tag new">New</span><span class="hb-d">How a C-corp's early stock can make most or all of your exit gain tax-free, and the 2025 changes.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Section 1202 lets individual holders exclude gain on qualified small business stock: stock bought or received directly from a C-corporation at original issuance.</li>
+                    <li>For stock issued after July 4, 2025, the exclusion is 50% after three years, 75% after four and 100% after five. Earlier stock still needs the full five years.</li>
+                    <li>The cap per company is the greater of $15 million (up from $10 million for newer stock) or 10 times your basis.</li>
+                    <li>The company must have had $75 million or less in gross assets when the stock was issued ($50 million for older stock) and run an active business. Some fields, including law, health, finance and consulting, don't qualify.</li>
+                    <li>An LLC doesn't issue QSBS. Converting to a C-corp starts the clock at conversion.</li>
+                  </ul>
+                  <div class="hb-note r"><b>Ask a lawyer when…</b>you're converting from an LLC, buying back shares, or planning an exit within five years.</div>
+                  <p class="hb-src">Sources: <a href="https://www.law.cornell.edu/uscode/text/26/1202">26 U.S.C. § 1202</a> · Related: <a href="/blog/delaware-c-corp-vs-llc.html">Delaware C-Corp vs LLC</a></p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="hb-ch" data-stage="seed" id="team" style="--c:#BFD4FF;--k:#2257C4">
+            <h2 class="h2">Team, advisors &amp; equity</h2>
+            <p>Who owns what you build, who counts as an employee, and how to hand out equity without surprises.</p>
+            <div class="hb-list">
+              <a class="hb-item hb-link" href="/blog/ip-assignment-agreements.html"><span class="hb-t">IP Assignment Agreements</span><span class="hb-tag">Blog post</span><span class="hb-d">Why founders, employees, contractors and advisors all need to sign over their work.</span></a>
+              <a class="hb-item hb-link" href="/blog/employee-vs-contractor-classification.html"><span class="hb-t">Employee vs. Contractor Classification</span><span class="hb-tag">Blog post</span><span class="hb-d">The tests regulators use, and why getting it wrong is expensive.</span></a>
+              <a class="hb-item hb-link" href="/blog/advisor-equity-for-startups.html"><span class="hb-t">Advisor Equity for Startups</span><span class="hb-tag">Blog post</span><span class="hb-d">How much advisors get, what to document, and the mistakes to avoid.</span></a>
+              <a class="hb-item hb-link" href="/blog/409a-valuations-explained.html"><span class="hb-t">409A Valuations Explained</span><span class="hb-tag">Blog post</span><span class="hb-d">Why you need one before granting options, and what happens if you skip it.</span></a>
+
+              <details class="hb-item" id="options-vs-rsus" data-k="options rsu iso nso stock options restricted stock units 409a">
+                <summary><span class="hb-t">Options vs. RSUs</span><span class="hb-tag new">New</span><span class="hb-d">Why early-stage companies grant options, and when RSUs start to make sense.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Options give the right to buy shares later at today's price. Early on, that price is low, so options carry real upside. Set the price at fair market value, usually backed by a 409A.</li>
+                    <li>Incentive stock options (ISOs) can get better tax treatment, but only for employees, only up to $100,000 of options first exercisable each year, and only if exercised within three months after leaving.</li>
+                    <li>Non-qualified options (NSOs) work for advisors, contractors and directors, and anything over the ISO limits.</li>
+                    <li>RSUs are taxed when they settle. Private companies usually wait until shares become more valuable, then use RSUs that settle only after an exit or IPO, so no one owes tax on shares they can't sell.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://www.law.cornell.edu/uscode/text/26/422">26 U.S.C. § 422</a> (ISOs) · <a href="https://www.law.cornell.edu/uscode/text/26/409A">26 U.S.C. § 409A</a> · Related: <a href="/blog/409a-valuations-explained.html">409A Valuations Explained</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="option-pool" data-k="option pool size equity plan employees hiring">
+                <summary><span class="hb-t">Sizing your option pool</span><span class="hb-tag new">New</span><span class="hb-d">Size it to your hiring plan, not to a round number.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Pre-seed companies often start near 10% and grow the pool as they raise. Advice of 15 to 20% is common, but the right size comes from your hires.</li>
+                    <li>List the roles you'll fill before the next round, estimate a grant for each, add a cushion, and that's your pool.</li>
+                    <li>Every share in the pool dilutes the founders, whether or not it's ever granted. Too big costs you; too small means asking the board and investors again soon.</li>
+                    <li>The board approves the plan and every grant, and each grant needs a current 409A price.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://carta.com/data/linkedin-option-pool-startup-size-benchmarks/">Carta: option pool benchmarks</a> · Related: <a href="#option-pool-shuffle">The option pool shuffle</a></p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="hb-ch" data-stage="seed" id="raising-seed" style="--c:#FFC9B8;--k:#C8441C">
+            <h2 class="h2">Raising pre-seed &amp; seed</h2>
+            <p>SAFEs, the extras investors ask for, and what to have in order before money moves.</p>
+            <div class="hb-list">
+              <a class="hb-item hb-link" href="/blog/legal-documents-before-raising.html"><span class="hb-t">Legal Documents Before Raising</span><span class="hb-tag">Blog post</span><span class="hb-d">The documents to have ready before fundraising starts.</span></a>
+              <a class="hb-item hb-link" href="/blog/safe-notes-for-founders.html"><span class="hb-t">SAFE Notes Explained</span><span class="hb-tag">Blog post</span><span class="hb-d">Valuation caps, discounts, MFN provisions, pro rata rights and common mistakes.</span></a>
+
+              <details class="hb-item" id="safe-side-letters" data-k="safe side letter pro rata information rights">
+                <summary><span class="hb-t">SAFE side letters</span><span class="hb-tag new">New</span><span class="hb-d">The extras that ride alongside a SAFE, and how to keep them from piling up.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>The post-money SAFE has no built-in pro rata right. YC publishes an optional pro rata side letter so you grant it investor by investor.</li>
+                    <li>Other common asks: an MFN, information rights, or a promise of a board observer seat.</li>
+                    <li>Keep one list of every side letter. Investors will ask for it in diligence, and a generous letter to one investor can be claimed by others with an MFN.</li>
+                    <li>Keep the SAFE itself unmodified and put any extras in the side letter, so everyone can see exactly what changed.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://www.ycombinator.com/documents">Y Combinator: SAFE documents and pro rata side letter</a> · Related: <a href="/blog/safe-notes-for-founders.html">SAFE Notes Explained</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="mfn" data-k="mfn most favored nation safe uncapped">
+                <summary><span class="hb-t">MFN clauses</span><span class="hb-tag new">New</span><span class="hb-d">What "most favored nation" actually lets an investor take.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>An MFN lets an early investor switch to better terms you give later investors on similar paper, such as a lower cap or a discount.</li>
+                    <li>YC's "uncapped MFN" SAFE has no cap or discount at all. It relies entirely on the MFN.</li>
+                    <li>It looks forward only. Terms you gave earlier investors don't count.</li>
+                    <li>Read what counts as "better terms." Some MFNs reach side letters too, so a perk for one investor can spread.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://www.ycombinator.com/documents">Y Combinator: SAFE documents</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="board-seats-seed" data-k="board seat seed directors observer control">
+                <summary><span class="hb-t">Board seats at seed</span><span class="hb-tag new">New</span><span class="hb-d">Who sits on your board after your first priced round, and why it matters later.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>SAFEs don't come with a board seat. A priced seed round led by a fund often does.</li>
+                    <li>A common early shape is a small board where the founders keep the majority, for example two founders and one investor.</li>
+                    <li>An observer seat attends meetings without a vote. It's often a good middle ground, but put the confidentiality terms in writing.</li>
+                    <li>The board approves option grants, financings and major deals, so who holds seats matters more each round. Seats are usually locked in through a voting agreement.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://delcode.delaware.gov/title8/c001/sc04/">Delaware General Corporation Law § 141</a> · <a href="https://nvca.org/model-legal-documents/">NVCA Voting Agreement</a></p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="hb-ch" data-stage="seriesA" id="series-a" style="--c:#C8EBD9;--k:#1E7A52">
+            <h2 class="h2">Raising your Series A</h2>
+            <p>The standard documents, the diligence behind them, and the terms worth your attention.</p>
+            <div class="hb-list">
+              <a class="hb-item hb-link" href="/blog/startup-legal-diligence-checklist.html"><span class="hb-t">Startup Legal Due Diligence Checklist</span><span class="hb-tag">Blog post</span><span class="hb-d">What investors and acquirers will ask for, and how to prepare.</span></a>
+
+              <details class="hb-item" id="nvca-documents" data-k="nvca series a documents term sheet certificate investors rights voting agreement rofr">
+                <summary><span class="hb-t">The NVCA documents, explained</span><span class="hb-tag new">New</span><span class="hb-d">The standard Series A paperwork, document by document.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Most US priced rounds start from the NVCA model documents, which NVCA last updated in November 2026.</li>
+                    <li><b>Certificate of Incorporation:</b> creates the preferred stock and its rights: liquidation preference, conversion, anti-dilution and investor veto rights.</li>
+                    <li><b>Stock Purchase Agreement:</b> the sale itself, plus the company's representations about its business.</li>
+                    <li><b>Investors' Rights Agreement:</b> information rights, pro rata rights in later rounds and registration rights.</li>
+                    <li><b>Voting Agreement:</b> who fills each board seat, plus drag-along. <b>ROFR and Co-Sale Agreement:</b> limits on founders selling their shares.</li>
+                    <li>The term sheet sets the deal. By the time these documents arrive, most terms are settled, so negotiate at the term sheet.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://nvca.org/model-legal-documents/">NVCA model legal documents</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="option-pool-shuffle" data-k="option pool shuffle pre-money dilution series a">
+                <summary><span class="hb-t">The option pool shuffle</span><span class="hb-tag new">New</span><span class="hb-d">Why a bigger pool in the term sheet can quietly lower your price.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Investors often ask you to enlarge the option pool before the round and count it in the pre-money valuation.</li>
+                    <li>That way the new shares dilute only the existing holders, which in effect lowers the price per share the investors pay.</li>
+                    <li>Bring a hiring plan to the term sheet and size the pool to it. A smaller, justified pool is the usual fix.</li>
+                    <li>Compare offers on price per share and your ownership after the round, not just the headline valuation.</li>
+                  </ul>
+                  <div class="hb-note"><b>Ask a lawyer when…</b>a term sheet asks for a pool bigger than your hiring plan.</div>
+                  <p class="hb-src">Sources: <a href="https://nvca.org/model-legal-documents/">NVCA model term sheet</a> · <a href="https://www.ycombinator.com/documents">YC Safe User Guide</a> (option pool example) · Related: <a href="#option-pool">Sizing your option pool</a></p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="hb-ch" data-stage="seriesA" id="governance" style="--c:#E2D6FF;--k:#5B3FB0">
+            <h2 class="h2">Governance</h2>
+            <p>Running the company with co-founders, a board and investors, including when things get hard.</p>
+            <div class="hb-list">
+              <details class="hb-item" id="adding-cofounder" data-k="adding co-founder later new founder stock options vesting">
+                <summary><span class="hb-t">Adding a co-founder later</span><span class="hb-tag new">New</span><span class="hb-d">Bringing someone in after formation costs more than on day one. Plan for it.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Once the company has value, new founder stock has to be bought at fair market value, or the difference is taxed as income. Options at the 409A price are often simpler.</li>
+                    <li>Put the new founder on vesting, have them sign an IP assignment for anything they built before, and file an 83(b) within 30 days if they get stock.</li>
+                    <li>The board approves the issuance. Check whether investors' consent is also needed.</li>
+                    <li>Agree on title, role, decision rights and the equity split in writing before anyone starts working.</li>
+                  </ul>
+                  <div class="hb-note r"><b>Ask a lawyer when…</b>the new co-founder built part of the product before joining.</div>
+                  <p class="hb-src">Sources: <a href="https://www.law.cornell.edu/cfr/text/26/1.83-2">Treas. Reg. § 1.83-2</a> · Related: <a href="/blog/founder-equity-split.html">Founder Equity Split</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="deadlock-vetoes" data-k="deadlock veto protective provisions board tie custodian">
+                <summary><span class="hb-t">Founder deadlock and vetoes</span><span class="hb-tag new">New</span><span class="hb-d">What happens when the board or the owners can't agree, and who can say no.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>A two-person board, or a 50/50 split, can freeze the company. An odd number of seats or an agreed tie-breaker avoids that.</li>
+                    <li>Investors' vetoes, called protective provisions, sit in the charter. Read them closely: they decide what you can't do without investor consent.</li>
+                    <li>Delaware law also gives some classes of stock a separate vote on certain charter changes, whatever the documents say.</li>
+                    <li>If directors stay deadlocked and the business is suffering, a Delaware court can appoint a custodian. It's the last resort, and good documents keep you far from it.</li>
+                  </ul>
+                  <div class="hb-note"><b>Ask a lawyer when…</b>two founders stop agreeing on the core plan. The earlier you call, the more options you have.</div>
+                  <p class="hb-src">Sources: <a href="https://delcode.delaware.gov/title8/c001/sc07/">DGCL § 226</a> (custodian) · <a href="https://delcode.delaware.gov/title8/c001/sc08/">DGCL § 242</a> (class votes)</p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="secondaries-rofr" data-k="secondary sale rofr right of first refusal co-sale transfer restrictions">
+                <summary><span class="hb-t">Secondaries and ROFR</span><span class="hb-tag new">New</span><span class="hb-d">Selling some of your shares before an exit, and who gets to step in first.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>Most startups restrict share transfers in their bylaws or stock agreements, and many need board approval for any sale.</li>
+                    <li>A right of first refusal (ROFR) lets the company, then often its investors, buy the shares on the same terms before an outsider can.</li>
+                    <li>Co-sale rights let investors sell part of their own stake alongside a founder.</li>
+                    <li>Every sale needs a securities law exemption, and its price can affect your next 409A. Plan the timing with counsel.</li>
+                  </ul>
+                  <div class="hb-note r"><b>Ask a lawyer when…</b>a buyer approaches a founder or employee directly.</div>
+                  <p class="hb-src">Sources: <a href="https://delcode.delaware.gov/title8/c001/sc06/">DGCL § 202</a> (transfer restrictions) · <a href="https://nvca.org/model-legal-documents/">NVCA ROFR and Co-Sale Agreement</a></p>
+                </div>
+              </details>
+
+              <details class="hb-item" id="information-rights" data-k="information rights books records 220 financials investors">
+                <summary><span class="hb-t">Investor information rights</span><span class="hb-tag new">New</span><span class="hb-d">What investors can ask to see, by contract and under Delaware law.</span></summary>
+                <div class="hb-more">
+                  <ul>
+                    <li>By contract, larger ("major") investors usually get annual and quarterly financials and a budget, set out in the Investors' Rights Agreement or a side letter.</li>
+                    <li>By law, any stockholder can demand to inspect certain books and records under DGCL § 220, with a proper purpose.</li>
+                    <li>Since March 2025, § 220 limits "books and records" mainly to formal documents such as board minutes and consents, the charter and bylaws, and financial statements.</li>
+                    <li>Keep board minutes and consents clean and current. They're what a stockholder will ask for.</li>
+                  </ul>
+                  <p class="hb-src">Sources: <a href="https://delcode.delaware.gov/title8/c001/sc07/">DGCL § 220</a> · <a href="https://nvca.org/model-legal-documents/">NVCA Investors' Rights Agreement</a></p>
+                </div>
+              </details>
+
+              <a class="hb-item hb-link" href="/blog/delaware-franchise-tax-explained.html"><span class="hb-t">Delaware Franchise Tax Explained</span><span class="hb-tag">Blog post</span><span class="hb-d">Why the default bill looks so high, and how to fix it.</span></a>
+            </div>
+          </section>
+
+          <section class="hb-ch" data-stage="formation" id="brand-ip" style="--c:#FFE3A8;--k:#A35F00">
+            <h2 class="h2">Brand, IP &amp; AI</h2>
+            <p>Protecting the name and the product.</p>
+            <div class="hb-list">
+              <a class="hb-item hb-link" href="/blog/trademark-basics-for-startups.html"><span class="hb-t">Trademark Basics for Startups</span><span class="hb-tag">Blog post</span><span class="hb-d">When to reserve a name, when to file, and what the USPTO process looks like.</span></a>
+              <a class="hb-item hb-link" href="/blog/legal-issues-for-ai-startups.html"><span class="hb-t">Legal Issues for AI Startups</span><span class="hb-tag">Blog post</span><span class="hb-d">Training data, IP ownership, privacy, customer contracts and enterprise sales.</span></a>
+            </div>
+          </section>
+
+          <p class="hb-none" id="hb-none" hidden>Nothing matches that yet. <a href="https://calendly.com/nebo-legal">Book a call</a> and ask it directly.</p>
+        </div>
+
+        <aside class="hb-side" aria-label="Your checklist">
+          <section class="hb-box">
+            <h2 id="hb-clh">Forming checklist</h2>
+            <div class="hb-ckswitch" id="hb-ckswitch" role="group" aria-label="Checklist stage"><button type="button" data-ck="formation" aria-pressed="true">Forming</button><button type="button" data-ck="seed" aria-pressed="false">Seed</button><button type="button" data-ck="seriesA" aria-pressed="false">Series A</button></div>
+            <p class="hb-next" id="hb-clp">Tick what you've done.</p>
+            <div class="hb-bar" id="hb-bar"><i id="hb-fill"></i></div>
+            <div id="hb-items"></div>
+            <div class="hb-note r" id="hb-ready" hidden><b>You're ready.</b>Every item for this stage is done. Pick the next stage when you get there.</div>
+          </section>
+          <a class="btn btn-primary hb-cta" href="https://calendly.com/nebo-legal">Book a Call</a>
+          <p class="hb-fine">General information, not legal advice. Last reviewed December 2026.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">Nebo <span style="opacity:0.5;font-weight:400">Legal</span></div>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/handbook/">Handbook</a>
+            <a href="/blog/">Blog</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+          </div>
+        </div>
+        <p class="footer-legal">
+          &copy; <span id="year"></span> Nebo Legal, P.C. &mdash;
+          Attorney Advertising. This website provides general information only and does not constitute legal advice.
+          Your access to or use of the Website or any portion thereof, including but not limited to any email links or other contact information listed for Nebo Legal attorneys, does not create an attorney-client relationship between you and Nebo Legal. Your transmission or communication of any information, whatever its nature, does not create an attorney-client relationship between you and Nebo Legal and does not invoke any attorney-client privilege. Nebo Legal only enters into attorney-client relationships after undertaking certain procedures unrelated to the Website, in accordance with its own policies and the rules and regulations of the State Bar of California.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+    {
+      const $ = id => document.getElementById(id);
+      $('year').textContent = new Date().getFullYear();
+      const store = { get(k, d) { try { const v = localStorage.getItem('nebo-hb-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+                      set(k, v) { try { localStorage.setItem('nebo-hb-' + k, JSON.stringify(v)); } catch (e) {} } };
+
+      // Phone menu (same behaviour as the home page)
+      const hamburger = $('hamburger'), mobileNav = $('mobile-nav');
+      hamburger.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); hamburger.classList.toggle('active'); hamburger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }));
+
+      // Napkin vs clean slider
+      const ba = $('ba'), rng = $('ba-range');
+      rng.addEventListener('input', () => ba.style.setProperty('--x', rng.value + '%'));
+
+      // Stage filter, search and checklist
+      const CHECK = {
+        formation: ['File each 83(b) within 30 days', 'Issue founder stock to every founder', 'Put every founder on vesting', 'Sign IP assignments (founders and contractors)', 'Get an EIN and a company bank account', 'Form a Delaware C-corp if you plan to raise venture money'],
+        seed: ['Get a 409A before granting options', 'Adopt an equity plan; the board approves every grant', 'Use the standard YC post-money SAFE', 'Keep one list of every side letter', 'Advisors: no titles, hours or deliverables', 'Keep the cap table current'],
+        seriesA: ['Reconcile the cap table with every SAFE', 'Board consents and minutes in order', 'IP chain of title complete', 'Data room organized', 'Size the option pool before the term sheet', 'Review the NVCA documents with counsel']
+      };
+      const NAMES = { formation: 'Forming', seed: 'Pre-seed & seed', seriesA: 'Series A' };
+      let stage = store.get('stage', 'all'); if (stage !== 'all' && !CHECK[stage]) stage = 'all';
+      const done = store.get('done', {});
+      const q = $('hb-q'), chapters = [...document.querySelectorAll('.hb-ch')];
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const count = s => CHECK[s].filter((_, i) => done[s + i]).length;
+      const filter = () => {
+        const t = norm(q.value); let any = false;
+        chapters.forEach(ch => {
+          let shown = 0;
+          ch.querySelectorAll('.hb-item').forEach(it => {
+            const hit = !t || norm(it.textContent + ' ' + (it.dataset.k || '')).includes(t);
+            it.hidden = !hit; if (hit) shown++;
+          });
+          ch.hidden = !shown || (!t && stage !== 'all' && ch.dataset.stage !== stage);
+          if (!ch.hidden) any = true;
+        });
+        $('hb-none').hidden = any;
+      };
+      const drawCounts = () => document.querySelectorAll('[data-count]').forEach(el => { el.textContent = count(el.dataset.count) + '/6'; });
+      const ckStage = () => CHECK[stage] ? stage : store.get('ckstage', 'formation');
+      const drawCheck = () => {
+        const cs = ckStage(), list = CHECK[cs], items = $('hb-items');
+                const n = count(cs), next = list.find((_, i) => !done[cs + i]);
+        $('hb-clh').textContent = NAMES[cs] + ' checklist';
+        $('hb-ckswitch').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ck === cs)); $('hb-bar').hidden = false; $('hb-fill').style.width = (n / list.length * 100) + '%';
+        $('hb-clp').innerHTML = n === list.length ? '<b>All 6 done.</b>' : n + ' of ' + list.length + ' done · Next: <b></b>';
+        if (next) $('hb-clp').querySelector('b').textContent = next;
+        items.innerHTML = list.map((l, i) => '<label class="hb-chk"><input type="checkbox" data-i="' + i + '"' + (done[cs + i] ? ' checked' : '') + '><span></span></label>').join('');
+        items.querySelectorAll('span').forEach((s, i) => { s.textContent = list[i]; });
+        $('hb-ready').hidden = n !== list.length;
+      };
+      const setStage = s => { stage = s; store.set('stage', s); if (CHECK[s]) store.set('ckstage', s); document.querySelectorAll('#hb-stages button').forEach(b => b.setAttribute('aria-pressed', b.dataset.stage === s)); filter(); drawCheck(); };
+      $('hb-stages').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { q.value = ''; setStage(b.dataset.stage); } });
+      q.addEventListener('input', filter);
+      $('hb-items').addEventListener('change', e => { const i = e.target.dataset.i; if (i == null) return; const cs = ckStage(); done[cs + i] = e.target.checked; if (e.target.checked) { const row = e.target.closest('.hb-chk'); row.classList.remove('pop'); void row.offsetWidth; row.classList.add('pop'); } store.set('done', done); drawCounts(); drawCheck(); });
+      $('hb-ckswitch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; store.set('ckstage', b.dataset.ck); if (CHECK[stage]) { setStage(b.dataset.ck); } else drawCheck(); });
+      drawCounts(); setStage(stage);
+
+      // Open a topic from a link such as /handbook/#qsbs
+      const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') { if (el.hidden || el.closest('.hb-ch').hidden) { q.value = ''; setStage('all'); } el.open = true; el.scrollIntoView(); } };
+      window.addEventListener('hashchange', openHash); openHash();
+
+      // 83(b) deadline: reads 12/3/2026, 2026-12-03, Dec 3, 3 December, today
+      const MON = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+      const parseDate = raw => {
+        const s = raw.trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/,/g, ' ').replace(/\s+/g, ' ');
+        const now = new Date(); let y, m, d, r, yearGiven = true;
+        if (!s) return null;
+        if (s === 'today' || s === 'yesterday') { const t = new Date(now); if (s === 'yesterday') t.setDate(t.getDate() - 1); return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() }; }
+        if ((r = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) { y = +r[1]; m = +r[2] - 1; d = +r[3]; }
+        else if ((r = s.match(/^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{2,4}))?$/))) { m = +r[1] - 1; d = +r[2]; if (r[3]) y = +r[3] < 100 ? 2000 + +r[3] : +r[3]; else yearGiven = false; }
+        else if ((r = s.match(/^([a-z]+)\.? (\d{1,2})(?: (\d{4}))?$/)) && MON.includes(r[1].slice(0, 3))) { m = MON.indexOf(r[1].slice(0, 3)); d = +r[2]; if (r[3]) y = +r[3]; else yearGiven = false; }
+        else if ((r = s.match(/^(\d{1,2}) ([a-z]+)\.?(?: (\d{4}))?$/)) && MON.includes(r[2].slice(0, 3))) { m = MON.indexOf(r[2].slice(0, 3)); d = +r[1]; if (r[3]) y = +r[3]; else yearGiven = false; }
+        else return null;
+        if (!yearGiven) { y = now.getFullYear(); if (new Date(y, m, d) > now) y -= 1; }
+        const t = new Date(y, m, d); if (t.getFullYear() !== y || t.getMonth() !== m || t.getDate() !== d) return null;
+        return { y, m, d };
+      };
+      const fmt = dt => dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      const out = $('hb-out');
+      const calc = () => {
+        const v = $('hb-date').value, p = parseDate(v); out.textContent = '';
+        if (!v.trim()) return;
+        if (!p) { const e = document.createElement('p'); e.className = 'hb-warn'; e.textContent = "Couldn't read that date. Try 12/3/2026 or Dec 3."; out.append(e); return; }
+        const got = new Date(Date.UTC(p.y, p.m, p.d)), dl = new Date(Date.UTC(p.y, p.m, p.d + 30)); let moved = false;
+        while (dl.getUTCDay() === 0 || dl.getUTCDay() === 6) { dl.setUTCDate(dl.getUTCDate() + 1); moved = true; }
+        const t = new Date(), left = Math.round((dl - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+        const line = (cls, text) => { const el = document.createElement('p'); el.className = cls; el.textContent = text; out.append(el); };
+        line('note', 'Read as ' + fmt(got));
+        line('when', 'File by ' + fmt(dl));
+        line(left <= 3 ? 'hb-warn' : '', left < 0 ? 'This deadline has passed. Talk to a lawyer about your options.' : left === 0 ? 'Due today.' : left + (left === 1 ? ' day left.' : ' days left.'));
+        line('note', (moved ? 'Day 30 falls on a weekend, so it moves to the next business day. ' : '') + 'A legal holiday also moves it to the next business day.');
+        store.set('grant', v);
+      };
+      $('hb-date').addEventListener('input', calc);
+      $('hb-today').addEventListener('click', () => { $('hb-date').value = 'today'; calc(); });
+      $('hb-date').value = store.get('grant', ''); if ($('hb-date').value) calc();
+    }
+    </script>
+  </body>
+</html>
