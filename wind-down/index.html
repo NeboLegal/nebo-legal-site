@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Startup Wind-Down | Nebo Legal</title>
+    <meta name="claude:search" content="A law firm service page for closing a startup: a six-phase wind-down process, a comparison of dissolution, asset sale, ABC and bankruptcy, flat-fee packages and a readiness check form that suggests a package and flags risks. Navy and white page in the style of a boutique startup law firm website." />
+    <meta name="description" content="Close your startup cleanly with counsel: board and stockholder approvals, Delaware dissolution, foreign withdrawals, payroll and tax accounts, creditors, asset sales and investor distributions, at a flat fee." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://nebo.legal/wind-down/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .wd-hero { padding: 140px 0 64px; background: var(--navy); color: #fff; }
+      .wd-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+      .wd-kicker { display: inline-block; font-size: .95rem; font-weight: 500; color: var(--teal-light); margin-bottom: 18px; }
+      .wd-hero h1 { font: 500 clamp(2.2rem, 4.6vw, 3.3rem)/1.08 'Playfair Display', Georgia, serif; color: #fff; margin-bottom: 22px; max-width: 18ch; }
+      .wd-hero p { color: var(--text-on-dark); font-size: 1.1rem; max-width: 56ch; margin-bottom: 28px; }
+      .wd-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .wd-ctas .btn-outline { border-color: #fff; color: #fff; }
+      .wd-banner { margin-top: 28px; padding: 14px 18px; border-left: 4px solid var(--gold); background: rgba(255,255,255,.06); color: #fff; font-size: .98rem; max-width: 60ch; }
+      .wd-steps { list-style: none; margin: 0; padding: 26px; background: var(--navy-light); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); display: grid; gap: 4px; }
+      .wd-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-dark); }
+      .wd-steps li:last-child { border-bottom: 0; }
+      .wd-steps b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: #fff; font-weight: 600; font-size: .95rem; }
+      .wd-steps span { color: #fff; font-weight: 500; line-height: 1.3; }
+      .wd-steps small { display: block; color: var(--text-on-dark); font-weight: 400; font-size: .88rem; }
+      .wd-steps em { font-style: normal; color: var(--gold); font-size: .85rem; white-space: nowrap; }
+      .wd-sec { padding: 88px 0; }
+      .wd-sec.alt { background: var(--bg-alt); }
+      .wd-sec h2 { font: 500 clamp(1.8rem, 3.2vw, 2.4rem)/1.12 'Playfair Display', Georgia, serif; color: var(--navy); margin-bottom: 12px; max-width: 26ch; }
+      .wd-sec .sub { color: var(--text-light); max-width: 64ch; margin-bottom: 40px; }
+      .wd-jump { display: flex; gap: 22px; overflow-x: auto; padding: 14px 0; border-bottom: 1px solid var(--line); background: var(--surface); font-weight: 500; color: var(--navy); }
+      .wd-jump a { flex: none; }
+      .wd-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .wd-phase { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+      .wd-phase h3 { font: 600 1.1rem 'Outfit', sans-serif; color: var(--navy); margin-bottom: 4px; }
+      .wd-phase .when { color: var(--teal); font-size: .9rem; font-weight: 500; margin-bottom: 12px; }
+      .wd-phase ul { list-style: disc; padding-left: 20px; font-size: .95rem; line-height: 1.55; }
+      .wd-phase li { margin-bottom: 6px; }
+      .wd-phase .law { color: var(--navy); font-weight: 600; }
+      .wd-key { margin-top: 20px; font-size: .9rem; color: var(--text-light); }
+      .wd-key .law { color: var(--navy); font-weight: 600; }
+      table.wd-t { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; font-size: .95rem; }
+      .wd-t th, .wd-t td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .wd-t th { background: var(--navy); color: #fff; font-weight: 500; }
+      .wd-t td:first-child { font-weight: 600; color: var(--navy); }
+      .wd-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
+      .wd-why div { padding-top: 16px; border-top: 2px solid var(--navy); }
+      .wd-why h3 { font: 600 1.05rem 'Outfit', sans-serif; color: var(--navy); margin-bottom: 6px; }
+      .wd-why p { color: var(--text-light); font-size: .97rem; }
+      .wd-pk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+      .wd-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+      .wd-card.on { border: 2px solid var(--teal); box-shadow: 0 0 0 4px var(--teal-glow); }
+      .wd-card h3 { font: 600 1.1rem 'Outfit', sans-serif; color: var(--navy); }
+      .wd-card .fit { font-size: .9rem; color: var(--text-light); margin: 4px 0 14px; min-height: 3em; }
+      .wd-card .price { font: 500 1.9rem 'Playfair Display', Georgia, serif; color: var(--navy); margin-bottom: 14px; }
+      .wd-card .price small { font: 400 .85rem 'Outfit', sans-serif; color: var(--text-light); }
+      .wd-card ul { list-style: disc; padding-left: 18px; font-size: .92rem; line-height: 1.5; }
+      .wd-card li { margin-bottom: 5px; }
+      .wd-draft { display: inline-block; margin-bottom: 18px; padding: 4px 12px; border-radius: 60px; background: #FFF1D6; color: #7A5200; font-size: .85rem; font-weight: 500; }
+      .wd-fine { font-size: .88rem; color: var(--text-light); margin-top: 18px; max-width: 80ch; }
+      .wd-check { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
+      .wd-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .wd-form label { display: grid; gap: 6px; font-size: .92rem; font-weight: 500; color: var(--navy); }
+      .wd-form select, .wd-form input { font: inherit; font-size: 16px; padding: 11px 12px; min-height: 46px; border: 1px solid #7D8597; border-radius: 8px; background: var(--surface); color: var(--text); width: 100%; }
+      .wd-form .full { grid-column: 1 / -1; }
+      .wd-out { position: sticky; top: 110px; background: var(--navy); color: #fff; border-radius: var(--radius-lg); padding: 28px; }
+      .wd-out h3 { font: 500 1rem 'Outfit', sans-serif; color: var(--teal-light); margin-bottom: 4px; }
+      .wd-out .pk { font: 500 1.7rem/1.2 'Playfair Display', Georgia, serif; margin-bottom: 6px; }
+      .wd-out .path { color: var(--text-on-dark); margin-bottom: 18px; }
+      .wd-out ul { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; }
+      .wd-out li { padding-left: 16px; border-left: 3px solid var(--gold); font-size: .95rem; line-height: 1.45; }
+      .wd-out .ok { border-left-color: var(--teal-light); }
+      .wd-faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+      .wd-faq summary { cursor: pointer; font-weight: 500; color: var(--navy); font-size: 1.05rem; min-height: 44px; display: flex; align-items: center; }
+      .wd-faq p { color: var(--text-light); margin-top: 8px; max-width: 72ch; }
+      .wd-end { background: var(--navy); color: #fff; padding: 80px 0; text-align: center; }
+      .wd-end h2 { font: 500 clamp(1.8rem, 3.2vw, 2.4rem) 'Playfair Display', Georgia, serif; margin-bottom: 14px; }
+      .wd-end p { color: var(--text-on-dark); margin: 0 auto 26px; max-width: 56ch; }
+      :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+      @media (max-width: 960px) {
+        .wd-hero-grid, .wd-check { grid-template-columns: minmax(0, 1fr); }
+        .wd-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .wd-pk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .wd-out { position: static; }
+      }
+      @media (max-width: 600px) {
+        .wd-phases, .wd-pk, .wd-why, .wd-form { grid-template-columns: minmax(0, 1fr); }
+        .wd-sec { padding: 64px 0; }
+        .wd-t { font-size: 14px; }
+        .stack thead { display: none; }
+        .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+        .stack td { display: flow-root; border: 0; padding: 3px 12px; padding-inline-start: 8.5em; }
+        .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; font-weight: 600; color: var(--navy); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header scrolled" id="site-header">
+      <div class="container">
+        <div class="nav-wrap">
+          <a class="brand" href="/" aria-label="Nebo Legal home">
+            <span class="brand-mark">Nebo</span><span class="brand-sub">Legal</span>
+          </a>
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/#services">Services</a>
+            <a href="/handbook/">Handbook</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#approach">Approach</a>
+            <a href="/#about">About</a>
+            <a href="/#contact" class="btn btn-small btn-primary">Contact</a>
+          </nav>
+          <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="/#services" class="mobile-nav-link">Services</a>
+      <a href="/handbook/" class="mobile-nav-link">Handbook</a>
+      <a href="/blog/" class="mobile-nav-link">Blog</a>
+      <a href="/#approach" class="mobile-nav-link">Approach</a>
+      <a href="/#about" class="mobile-nav-link">About</a>
+      <a href="/#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <main>
+      <section class="wd-hero">
+        <div class="container wd-hero-grid">
+          <div>
+            <span class="wd-kicker">Startup wind-down</span>
+            <h1>Close your company cleanly, with a lawyer in the room.</h1>
+            <p>A flat-fee wind-down for venture-backed and bootstrapped startups. We handle the approvals, state and tax filings, payroll accounts, creditors, asset sales and investor distributions. Because we are your counsel, we can also advise the board, protect the directors and keep the hard conversations privileged.</p>
+            <div class="wd-ctas">
+              <a class="btn btn-primary" href="#check">Take the readiness check</a>
+              <a class="btn btn-outline" href="https://calendly.com/nebo-legal">Book a call</a>
+            </div>
+            <p class="wd-banner">Filing a Delaware certificate of dissolution before December 31 can save the company another year of franchise tax and annual report fees.</p>
+          </div>
+          <ol class="wd-steps" aria-label="The six phases of a wind-down">
+            <li><b>1</b><span>Decide<small>Solvency check, path, budget</small></span><em>Week 0–1</em></li>
+            <li><b>2</b><span>Approve<small>Board, stockholders, Form 966</small></span><em>Week 1–2</em></li>
+            <li><b>3</b><span>People<small>Notices, final pay, benefits, options</small></span><em>Week 1–4</em></li>
+            <li><b>4</b><span>Assets and creditors<small>Sales, settlements, releases, reserves</small></span><em>Week 2–8</em></li>
+            <li><b>5</b><span>File and close accounts<small>Dissolution, withdrawals, tax accounts</small></span><em>Week 2–10</em></li>
+            <li><b>6</b><span>Distribute and archive<small>Waterfall, payouts, records, tail</small></span><em>Week 6–12+</em></li>
+          </ol>
+        </div>
+      </section>
+
+      <nav class="wd-jump" aria-label="On this page">
+        <div class="container" style="display:flex;gap:24px;overflow-x:auto">
+          <a href="#process">Process</a><a href="#paths">Your options</a><a href="#why">Why counsel</a><a href="#packages">Packages</a><a href="#check">Readiness check</a><a href="#faq">FAQ</a>
+        </div>
+      </nav>
+
+      <section class="wd-sec" id="process">
+        <div class="container">
+          <h2>Everything a shutdown involves, in the order it happens</h2>
+          <p class="sub">A typical startup wind-down has close to a hundred separate tasks across the company's home state, every state where it registered or ran payroll, the IRS, employees, vendors and investors. This is the work we run for you, with timing for a funded Delaware company.</p>
+          <div class="wd-phases" id="phases"></div>
+          <p class="wd-key"><span class="law">Bold items</span> call for legal judgment. A filing service has to send those back to you or to a lawyer; we handle them in the same engagement.</p>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="paths">
+        <div class="container">
+          <h2>Dissolving is one of four ways out</h2>
+          <p class="sub">The right path depends on whether the company can pay what it owes, what its assets are worth and how much control the founders want to keep. We work this out with you in the first week.</p>
+          <table class="wd-t stack">
+            <thead><tr><th>Path</th><th>Best when</th><th>Who's in control</th><th>Typical timing</th><th>Our role</th></tr></thead>
+            <tbody id="paths-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wd-sec" id="why">
+        <div class="container">
+          <h2>Why do this with counsel and not just a filing service</h2>
+          <p class="sub">Filing services are good at paperwork. The parts of a shutdown that create personal exposure for founders and directors are legal questions.</p>
+          <div class="wd-why" id="why-list"></div>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="packages">
+        <div class="container">
+          <h2>Flat-fee packages</h2>
+          <span class="wd-draft">Draft pricing for review, not yet published</span>
+          <div class="wd-pk" id="pk"></div>
+          <p class="wd-fine">State filing fees, franchise tax owed, expedite fees and registered agent charges are passed through at cost. Final federal and state income tax returns are prepared by your CPA, or by one we refer, and we coordinate with them. Litigation, contested claims and court-supervised dissolutions are billed separately.</p>
+        </div>
+      </section>
+
+      <section class="wd-sec" id="check">
+        <div class="container">
+          <h2>Wind-down readiness check</h2>
+          <p class="sub">Ten questions, about two minutes. You'll see which package fits and the issues we would look at first. Nothing you enter here is sent anywhere.</p>
+          <div class="wd-check">
+            <form class="wd-form" id="form">
+              <label>Entity type<select id="q-entity"><option value="de">Delaware C-corp</option><option value="ca">California corporation</option><option value="llc">LLC</option><option value="other">Other / not sure</option></select></label>
+              <label>Outside money raised<select id="q-raised"><option value="0">None</option><option value="1">Under $1M</option><option value="2">$1M to $3M</option><option value="3">Over $3M</option></select></label>
+              <label>Investors and SAFE holders<select id="q-inv"><option value="0">None</option><option value="1">1 to 5</option><option value="2">6 to 30</option><option value="3">31 or more</option></select></label>
+              <label>W-2 employees, ever<select id="q-emp"><option value="0">None</option><option value="1">1 to 9</option><option value="2">10 to 74</option><option value="3">75 or more</option></select></label>
+              <label>Other states with payroll or registration<select id="q-states"><option value="0">None</option><option value="1">1 to 3</option><option value="2">4 or more</option></select></label>
+              <label>Can the company pay all its debts?<select id="q-solvent"><option value="yes">Yes</option><option value="unsure">Not sure</option><option value="no">No</option></select></label>
+              <label>Lawsuits pending or threatened?<select id="q-suit"><option value="no">No</option><option value="yes">Yes</option></select></label>
+              <label>Assets worth selling (code, domain, IP, data)?<select id="q-assets"><option value="no">No</option><option value="yes">Yes</option></select></label>
+              <label>Expect to return money to investors?<select id="q-return"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Not sure</option></select></label>
+              <label>When do you want to be done?<select id="q-when"><option value="ye">Before year-end</option><option value="q">Within a quarter</option><option value="ns">Not sure yet</option></select></label>
+            </form>
+            <aside class="wd-out" aria-live="polite">
+              <h3>Suggested package</h3>
+              <div class="pk" id="o-pk"></div>
+              <div class="path" id="o-path"></div>
+              <h3>What we'd look at first</h3>
+              <ul id="o-flags"></ul>
+              <a class="btn btn-primary" href="https://calendly.com/nebo-legal">Talk it through, free</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="faq">
+        <div class="container wd-faq" id="faq-list">
+          <h2>Questions founders ask</h2>
+        </div>
+      </section>
+
+      <section class="wd-end">
+        <div class="container">
+          <h2>Closing is a decision, not a failure.</h2>
+          <p>A 30-minute call is free and confidential. We'll tell you which path fits, what it costs and what needs to happen this month.</p>
+          <a class="btn btn-primary" href="https://calendly.com/nebo-legal">Book a call</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">Nebo <span style="opacity:0.5;font-weight:400">Legal</span></div>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/handbook/">Handbook</a>
+            <a href="/blog/">Blog</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+          </div>
+        </div>
+        <p class="footer-legal">
+          &copy; <span id="year"></span> Nebo Legal, P.C. &mdash;
+          Attorney Advertising. This website provides general information only and does not constitute legal advice.
+          Your access to or use of the Website or any portion thereof, including but not limited to any email links or other contact information listed for Nebo Legal attorneys, does not create an attorney-client relationship between you and Nebo Legal. Your transmission or communication of any information, whatever its nature, does not create an attorney-client relationship between you and Nebo Legal and does not invoke any attorney-client privilege. Nebo Legal only enters into attorney-client relationships after undertaking certain procedures unrelated to the Website, in accordance with its own policies and the rules and regulations of the State Bar of California.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+    {
+      const $ = id => document.getElementById(id);
+      $('year').textContent = new Date().getFullYear();
+
+      const hamburger = $('hamburger'), mobileNav = $('mobile-nav');
+      hamburger.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); hamburger.classList.toggle('active'); hamburger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }));
+
+      // Items starting with ! need legal judgment and are shown in bold
+      const PHASES = [
+        ['Decide', 'Week 0–1', ['!Solvency check: can the company pay everyone it owes?', '!Choose the path: dissolve, sell then dissolve, ABC or bankruptcy', 'Inventory entities, states, payroll accounts, contracts, IP and insurance', 'UCC lien search and creditor list', 'Shutdown budget, and an investor ask if cash is short', '!Litigation hold if any claim is pending or likely']],
+        ['Approve', 'Week 1–2', ['!Board consent and plan of liquidation and dissolution', '!Stockholder consent at the charter threshold, including any class votes', '!Review SAFE and note dissolution terms', 'IRS Form 966 within 30 days of the resolution', '!Board approval of asset sales, with conflict checks on any insider buyer', 'Board decision on a D&O tail policy']],
+        ['People', 'Week 1–4', ['Notice order: investors and board, then team, then customers and vendors', '!WARN and Cal-WARN analysis', 'Final pay and accrued PTO on the state deadline', 'COBRA notices and benefits wind-down', '!Separation agreements and releases, with age-40+ rules', 'Option holders told about exercise windows and treatment']],
+        ['Assets and creditors', 'Week 2–8', ['Collect receivables before announcing', '!Sell or license code, domain, IP and data, with clean assignments', 'Release liens (UCC-3) and check open-source, grant and university restrictions', '!Creditor notices and the Delaware §280 or §281(b) claims route', '!Negotiate settlements, each with a written release', '!Reserves for known and likely claims']],
+        ['File and close accounts', 'Week 2–10', ['Delaware franchise tax and annual reports brought current', 'Certificate of dissolution (or LLC cancellation)', 'Withdrawals in every foreign state, with tax clearance where required', 'Close state payroll, unemployment and sales tax accounts', 'Final federal and state returns with your CPA, W-2s and 1099s', 'Cancel licenses, permits and the registered agent when safe']],
+        ['Distribute and archive', 'Week 6–12+', ['!Waterfall: preferences, SAFEs, notes and common', '!Distribute only after creditors and trust taxes are paid or reserved', 'Investor closing package and loss documentation', '!Founder and investor tax notes: QSBS, §1244, worthless stock (with CPA)', 'Close bank, card and payment accounts in writing', 'Records kept for the retention period; entity survives three years in Delaware']]
+      ];
+      $('phases').innerHTML = PHASES.map(([t, w, items], i) =>
+        `<div class="wd-phase"><h3>${i + 1}. ${t}</h3><div class="when">${w}</div><ul>${items.map(x => x[0] === '!' ? `<li class="law">${x.slice(1)}</li>` : `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+      const PATHS = [
+        ['Dissolve and wind up', 'The company can pay its debts, or settle them, and wants a private, orderly close', 'Founders and board', '1 to 3 months', 'Run the whole process'],
+        ['Sell assets, then dissolve', 'There is code, data, a domain, IP or a team someone will pay for', 'Founders and board', '2 to 4 months', 'Sale agreement, approvals, then the full wind-down'],
+        ['Assignment for benefit of creditors', 'Insolvent, with real assets and several creditors who may fight', 'An independent assignee', '3 to 6 months', 'Advise the board, pick the assignee, prepare the handoff'],
+        ['Chapter 7 bankruptcy', 'Deeply insolvent, needs a court stay, or owners gave personal guarantees', 'A court trustee', '6 months or more', 'Refer bankruptcy counsel and protect the directors in the run-up']
+      ];
+      const PH = ['Path', 'Best when', 'Who\'s in control', 'Typical timing', 'Our role'];
+      $('paths-body').innerHTML = PATHS.map(r => `<tr>${r.map((c, i) => `<td data-l="${PH[i]}">${c}</td>`).join('')}</tr>`).join('');
+
+      const WHY = [
+        ['Directors are protected', 'Paying stockholders before creditors are handled can make directors personally liable. We choose the claims route and set reserves so the board can show it acted properly.'],
+        ['The hard conversations stay privileged', 'Talks about solvency, a difficult creditor or a co-founder dispute are protected when they happen with your lawyer.'],
+        ['Fiduciary duties near insolvency', 'When a company can no longer pay its debts, the board has to think about creditors as well as stockholders. We tell you what that means in practice before you sign anything.'],
+        ['Investors and votes', 'Preferred class votes, SAFE dissolution terms, a holdout investor or an investor asked to fund the close: we negotiate and paper it.'],
+        ['Employment exposure', 'WARN notices, final pay deadlines, releases that hold up and option treatment are where most founder claims come from.'],
+        ['Asset sales that close', 'Buyers want clean title. We review the IP chain, draft the sale and assignment, and handle any founder or insider buyer.'],
+        ['Taxes that follow you personally', 'Unpaid payroll withholding and sales tax can become the founders\' personal debt. We make sure they are cleared before money leaves the company.'],
+        ['One team from decision to archive', 'You don\'t have to manage a filing service, a lawyer and a CPA separately. We run the plan and bring in your CPA for the returns.']
+      ];
+      $('why-list').innerHTML = WHY.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+      const PK = [
+        ['Dormant close', 'Never raised money, no employees, little activity', '$1,500', ['Franchise tax and reports brought current', 'Board and stockholder approvals', 'Certificate of dissolution', 'Form 966 and EIN closure letter', 'Closing binder']],
+        ['Funded, simple', 'Raised up to $1M, five or fewer investors, no or few employees', '$4,500', ['Everything in Dormant close', 'SAFE and note review', 'Investor notices and releases', 'Up to 3 foreign withdrawals', 'Vendor and contract close-out']],
+        ['Funded, full', 'Employees, several states, more investors or money to return', '$8,500', ['Everything in Funded, simple', 'Employee separation and WARN review', 'Payroll and tax account closures', 'Creditor process and reserves', 'Waterfall and distributions', 'Asset sale support']],
+        ['Complex or insolvent', 'Lawsuits, disputed claims, ABC or court-supervised dissolution', 'Custom', ['Solvency and path analysis', 'Board advice near insolvency', 'Creditor negotiation', 'Court or ABC coordination', 'Quoted after a first call']]
+      ];
+      const pkHTML = on => PK.map(([n, f, p, items], i) =>
+        `<div class="wd-card${i === on ? ' on' : ''}"><h3>${n}</h3><div class="fit">${f}</div><div class="price">${p === 'Custom' ? p : p + ' <small>flat fee</small>'}</div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+      $('pk').innerHTML = pkHTML(-1);
+
+      const FAQ = [
+        ['How long does a wind-down take?', 'A company that never raised money can often be dissolved in two to four weeks. A funded company with employees, several states and investors to pay usually takes two to three months, mostly because states and the IRS move at their own pace.'],
+        ['Does dissolving wipe out the company\'s debts?', 'No. Dissolution is a process for paying or settling what the company owes, in the right order, and then distributing anything left. We negotiate with creditors and get written releases so claims are closed for good.'],
+        ['Am I personally liable for anything?', 'Usually not, but there are exceptions: personal guarantees on leases, loans or cards, unpaid payroll withholding and sales tax, and money paid to stockholders before creditors were handled. Spotting these early is most of the job.'],
+        ['What happens to our SAFEs?', 'Most SAFEs have a dissolution clause that pays holders back up to their purchase amount, ahead of common stock and usually alongside preferred, if there is money left after creditors. We read yours and model the payout.'],
+        ['Can a founder buy the code or the domain?', 'Yes, but it is an insider deal. The board needs to approve it with the conflict disclosed and a fair price, and any lender or investor consents have to be in place.'],
+        ['Do we still need a CPA?', 'Yes, for the final federal and state income tax returns. We coordinate with your CPA, or refer one, and handle everything else on the tax side: Form 966, franchise tax, account closures and EIN closure.'],
+        ['What if we just stop paying the Delaware fees?', 'The state eventually voids the company, but the franchise tax, penalties and payroll and sales tax notices keep piling up, and the founders lose the clean record that a proper dissolution gives them.']
+      ];
+      $('faq-list').insertAdjacentHTML('beforeend', FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''));
+
+      const v = id => $(id).value;
+      function run() {
+        const raised = +v('q-raised'), inv = +v('q-inv'), emp = +v('q-emp'), states = +v('q-states');
+        const solvent = v('q-solvent'), suit = v('q-suit') === 'yes';
+        let pk = 0;
+        if (raised > 0 || inv > 0) pk = 1;
+        if (emp > 0 || states > 1 || inv > 1 || raised > 1 || v('q-return') === 'yes') pk = Math.max(pk, raised > 0 || inv > 0 ? 2 : 1);
+        if (raised === 0 && inv === 0 && emp === 0 && states === 0) pk = 0;
+        if (solvent === 'no' || suit) pk = 3;
+        const path = solvent === 'no' ? 'Likely path: ABC or a negotiated close. We\'d start with a solvency review.'
+          : v('q-assets') === 'yes' ? 'Likely path: sell assets, then dissolve.'
+          : 'Likely path: dissolve and wind up.';
+        const f = [];
+        if (solvent !== 'yes') f.push('Solvency first: the board\'s duties shift toward creditors when the company can\'t pay everyone.');
+        if (suit) f.push('Pending or threatened claims: litigation hold, reserves, and possibly court-supervised dissolution.');
+        if (emp === 3) f.push('75 or more employees: WARN and Cal-WARN notice rules may apply.');
+        else if (emp > 0) f.push('Employees: final pay deadlines, COBRA, releases and option exercise windows.');
+        if (states > 0) f.push('Foreign states: withdrawals, payroll and tax account closures, and tax clearance in some states.');
+        if (inv > 0) f.push('Investors: check the voting thresholds and SAFE dissolution terms before the board acts.');
+        if (inv === 3) f.push('31 or more holders: plan the consent solicitation and payout logistics early.');
+        if (v('q-assets') === 'yes') f.push('Assets: run the sale before anything is deleted or allowed to lapse; confirm the IP chain of title.');
+        if (v('q-return') !== 'no') f.push('Distributions: model the waterfall and pay or reserve creditors and trust taxes first.');
+        if (v('q-entity') === 'ca') f.push('California corporation: wind up fully before filing the certificate of dissolution.');
+        if (v('q-when') === 'ye') f.push('Year-end: file the certificate before December 31 to avoid next year\'s fees.');
+        $('o-pk').textContent = PK[pk][0] + (PK[pk][2] === 'Custom' ? ' (custom quote)' : ', from ' + PK[pk][2]);
+        $('o-path').textContent = path;
+        $('o-flags').innerHTML = (f.length ? f : ['Looks straightforward. We\'d confirm the approvals and file.']).map(x => `<li${f.length ? '' : ' class="ok"'}>${x}</li>`).join('');
+        $('pk').innerHTML = pkHTML(pk);
+      }
+      $('form').addEventListener('change', run);
+      $('form').addEventListener('submit', e => e.preventDefault());
+      run();
+    }
+    </script>
+    <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+  </body>
+</html>
