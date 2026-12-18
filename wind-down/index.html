@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Startup Wind-Down | Nebo Legal</title>
-    <meta name="claude:search" content="A law firm service page for closing a startup: a six-phase wind-down process, a comparison of dissolution, asset sale, ABC and bankruptcy, flat-fee packages and a readiness check form that suggests a package and flags risks. Navy and white page in the style of a boutique startup law firm website." />
+    <meta name="claude:search" content="A law firm service page for closing a startup: a six-phase wind-down process, a comparison of dissolution, asset sale, lender foreclosure, ABC and bankruptcy, flat-fee packages and a readiness check form that suggests a package and flags risks. Navy and white page in the style of a boutique startup law firm website." />
     <meta name="description" content="Close your startup cleanly with counsel: board and stockholder approvals, Delaware dissolution, foreign withdrawals, payroll and tax accounts, creditors, asset sales and investor distributions, at a flat fee." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://nebo.legal/wind-down/" />
@@ -167,7 +167,7 @@
 
       <section class="wd-sec alt" id="paths">
         <div class="container">
-          <h2>Dissolving is one of four ways out</h2>
+          <h2>Dissolving is one of several ways out</h2>
           <p class="sub">The right path depends on whether the company can pay what it owes, what its assets are worth and how much control the founders want to keep. We work this out with you in the first week.</p>
           <table class="wd-t stack">
             <thead><tr><th>Path</th><th>Best when</th><th>Who's in control</th><th>Typical timing</th><th>Our role</th></tr></thead>
@@ -187,7 +187,6 @@
       <section class="wd-sec alt" id="packages">
         <div class="container">
           <h2>Flat-fee packages</h2>
-          <span class="wd-draft">Draft pricing for review, not yet published</span>
           <div class="wd-pk" id="pk"></div>
           <p class="wd-fine">State filing fees, franchise tax owed, expedite fees and registered agent charges are passed through at cost. Final federal and state income tax returns are prepared by your CPA, or by one we refer, and we coordinate with them. Litigation, contested claims and court-supervised dissolutions are billed separately.</p>
         </div>
@@ -196,7 +195,7 @@
       <section class="wd-sec" id="check">
         <div class="container">
           <h2>Wind-down readiness check</h2>
-          <p class="sub">Ten questions, about two minutes. You'll see which package fits and the issues we would look at first. Nothing you enter here is sent anywhere.</p>
+          <p class="sub">Eleven questions, about two minutes. You'll see which package fits and the issues we would look at first. Nothing you enter here is sent anywhere.</p>
           <div class="wd-check">
             <form class="wd-form" id="form">
               <label>Entity type<select id="q-entity"><option value="de">Delaware C-corp</option><option value="ca">California corporation</option><option value="llc">LLC</option><option value="other">Other / not sure</option></select></label>
@@ -208,6 +207,7 @@
               <label>Lawsuits pending or threatened?<select id="q-suit"><option value="no">No</option><option value="yes">Yes</option></select></label>
               <label>Assets worth selling (code, domain, IP, data)?<select id="q-assets"><option value="no">No</option><option value="yes">Yes</option></select></label>
               <label>Expect to return money to investors?<select id="q-return"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Not sure</option></select></label>
+              <label>Venture debt or a bank loan outstanding?<select id="q-debt"><option value="no">No</option><option value="yes">Yes</option></select></label>
               <label>When do you want to be done?<select id="q-when"><option value="ye">Before year-end</option><option value="q">Within a quarter</option><option value="ns">Not sure yet</option></select></label>
             </form>
             <aside class="wd-out" aria-live="polite">
@@ -268,12 +268,12 @@
 
       // Items starting with ! need legal judgment and are shown in bold
       const PHASES = [
-        ['Decide', 'Week 0–1', ['!Solvency check: can the company pay everyone it owes?', '!Choose the path: dissolve, sell then dissolve, ABC or bankruptcy', 'Inventory entities, states, payroll accounts, contracts, IP and insurance', 'UCC lien search and creditor list', 'Shutdown budget, and an investor ask if cash is short', '!Litigation hold if any claim is pending or likely']],
-        ['Approve', 'Week 1–2', ['!Board consent and plan of liquidation and dissolution', '!Stockholder consent at the charter threshold, including any class votes', '!Review SAFE and note dissolution terms', 'IRS Form 966 within 30 days of the resolution', '!Board approval of asset sales, with conflict checks on any insider buyer', 'Board decision on a D&O tail policy']],
-        ['People', 'Week 1–4', ['Notice order: investors and board, then team, then customers and vendors', '!WARN and Cal-WARN analysis', 'Final pay and accrued PTO on the state deadline', 'COBRA notices and benefits wind-down', '!Separation agreements and releases, with age-40+ rules', 'Option holders told about exercise windows and treatment']],
-        ['Assets and creditors', 'Week 2–8', ['Collect receivables before announcing', '!Sell or license code, domain, IP and data, with clean assignments', 'Release liens (UCC-3) and check open-source, grant and university restrictions', '!Creditor notices and the Delaware §280 or §281(b) claims route', '!Negotiate settlements, each with a written release', '!Reserves for known and likely claims']],
-        ['File and close accounts', 'Week 2–10', ['Delaware franchise tax and annual reports brought current', 'Certificate of dissolution (or LLC cancellation)', 'Withdrawals in every foreign state, with tax clearance where required', 'Close state payroll, unemployment and sales tax accounts', 'Final federal and state returns with your CPA, W-2s and 1099s', 'Cancel licenses, permits and the registered agent when safe']],
-        ['Distribute and archive', 'Week 6–12+', ['!Waterfall: preferences, SAFEs, notes and common', '!Distribute only after creditors and trust taxes are paid or reserved', 'Investor closing package and loss documentation', '!Founder and investor tax notes: QSBS, §1244, worthless stock (with CPA)', 'Close bank, card and payment accounts in writing', 'Records kept for the retention period; entity survives three years in Delaware']]
+        ['Decide', 'Week 0–1', ['!Solvency check: can the company pay everyone it owes?', '!Choose the path: dissolve, sell then dissolve, ABC or bankruptcy', 'Inventory entities, states, payroll accounts, contracts, IP and insurance', 'UCC lien search and creditor list', 'Shutdown budget, and an investor ask if cash is short', '!Litigation hold if any claim is pending or likely', '!Venture or bank lender: consent, forbearance or payoff letter before any sale', '!Who runs the company after the founders leave: a wind-down officer or director', 'Subsidiaries, each of which needs its own wind-down']],
+        ['Approve', 'Week 1–2', ['!Board consent and plan of liquidation and dissolution', '!Stockholder consent at the charter threshold, including any class votes', '!Review SAFE and note dissolution terms', 'IRS Form 966 within 30 days of the resolution', '!Board approval of asset sales, with conflict checks on any insider buyer', 'Board decision on a D&O tail policy, after checking for insolvency exclusions', '!Insider deals cleansed under DGCL §144: disinterested directors or stockholders', '!Charter check: exculpation, indemnification and advancement', '!Selling with an escrow or earn-out: adopt the plan of liquidation before signing', 'Clean minutes for every decision, since they are the record investors can inspect']],
+        ['People', 'Week 1–4', ['Notice order: investors and board, then team, then customers and vendors', '!WARN and Cal-WARN analysis', 'Final pay and accrued PTO on the state deadline', 'COBRA notices and benefits wind-down', '!Separation agreements and releases, with age-40+ rules', 'Option holders told about exercise windows and treatment', '!WARN counts earlier layoffs together with the final one', 'Payroll shutdown timed to keep one more month of health coverage']],
+        ['Assets and creditors', 'Week 2–8', ['Collect receivables before announcing', '!Sell or license code, domain, IP and data, with clean assignments', 'Release liens (UCC-3) and check open-source, grant and university restrictions', '!Creditor notices and the Delaware §280 or §281(b) claims route', '!Negotiate settlements, each with a written release', '!Reserves for known and likely claims', '!Sales at a defensible value with a documented process, so they cannot be clawed back', 'Recover deposits and prepaid expenses; review 18 months of card statements for subscriptions']],
+        ['File and close accounts', 'Week 2–10', ['Delaware franchise tax and annual reports brought current', 'Certificate of dissolution (or LLC cancellation)', 'Withdrawals in every foreign state, with tax clearance where required', 'Close state payroll, unemployment and sales tax accounts', 'Final federal and state returns with your CPA, W-2s and 1099s', 'Cancel licenses, permits and the registered agent when safe', 'Final Delaware franchise filing, recalculated under the assumed par value method', 'Final payroll quarter planned around any unused R&D payroll credit', 'Unreported note interest (1099-INT/OID) cleaned up; §174 deduction checked']],
+        ['Distribute and archive', 'Week 6–12+', ['!Waterfall: preferences, SAFEs, notes and common', '!Distribute only after creditors and trust taxes are paid or reserved', 'Investor closing package and loss documentation', '!Founder and investor tax notes: QSBS, §1244, worthless stock (with CPA)', '1099-DIV for each holder paid $600 or more in liquidation', '!Property handed out in kind is taxed as a sale by the company', 'Per-holder flow-of-funds sheet and confirmation of every wire', 'Close bank, card and payment accounts in writing', 'Records kept for the retention period; entity survives three years in Delaware']]
       ];
       $('phases').innerHTML = PHASES.map(([t, w, items], i) =>
         `<div class="wd-phase"><h3>${i + 1}. ${t}</h3><div class="when">${w}</div><ul>${items.map(x => x[0] === '!' ? `<li class="law">${x.slice(1)}</li>` : `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -281,7 +281,9 @@
       const PATHS = [
         ['Dissolve and wind up', 'The company can pay its debts, or settle them, and wants a private, orderly close', 'Founders and board', '1 to 3 months', 'Run the whole process'],
         ['Sell assets, then dissolve', 'There is code, data, a domain, IP or a team someone will pay for', 'Founders and board', '2 to 4 months', 'Sale agreement, approvals, then the full wind-down'],
-        ['Assignment for benefit of creditors', 'Insolvent, with real assets and several creditors who may fight', 'An independent assignee', '3 to 6 months', 'Advise the board, pick the assignee, prepare the handoff'],
+        ['Lender foreclosure sale', 'A venture or bank lender holds a lien on the IP and is owed more than the assets are worth', 'The secured lender', '1 to 3 months', 'Negotiate with the lender, protect the board, then dissolve the shell'],
+        ['Assignment for benefit of creditors', 'Insolvent, with real assets and several creditors who may fight. Delaware companies can now use Delaware\'s own 2026 ABC statute', 'An independent assignee, with Chancery oversight in Delaware', '3 to 6 months', 'Advise the board, pick the assignee, prepare the handoff'],
+        ['Chapter 11 or Subchapter V', 'A business worth saving or selling as a going concern, with a court-approved sale', 'Management, under court supervision', '3 to 12 months', 'Refer restructuring counsel and coordinate the corporate side'],
         ['Chapter 7 bankruptcy', 'Deeply insolvent, needs a court stay, or owners gave personal guarantees', 'A court trustee', '6 months or more', 'Refer bankruptcy counsel and protect the directors in the run-up']
       ];
       const PH = ['Path', 'Best when', 'Who\'s in control', 'Typical timing', 'Our role'];
@@ -295,6 +297,7 @@
         ['Employment exposure', 'WARN notices, final pay deadlines, releases that hold up and option treatment are where most founder claims come from.'],
         ['Asset sales that close', 'Buyers want clean title. We review the IP chain, draft the sale and assignment, and handle any founder or insider buyer.'],
         ['Taxes that follow you personally', 'Unpaid payroll withholding and sales tax can become the founders\' personal debt. We make sure they are cleared before money leaves the company.'],
+        ['Lenders and insiders', 'Venture lenders often control the timing, and founder or VC buyers of the IP need a clean approval. We negotiate the lender consent and run the conflict process the Delaware statute now spells out.'],
         ['One team from decision to archive', 'You don\'t have to manage a filing service, a lawyer and a CPA separately. We run the plan and bring in your CPA for the returns.']
       ];
       $('why-list').innerHTML = WHY.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
@@ -316,6 +319,8 @@
         ['What happens to our SAFEs?', 'Most SAFEs have a dissolution clause that pays holders back up to their purchase amount, ahead of common stock and usually alongside preferred, if there is money left after creditors. We read yours and model the payout.'],
         ['Can a founder buy the code or the domain?', 'Yes, but it is an insider deal. The board needs to approve it with the conflict disclosed and a fair price, and any lender or investor consents have to be in place.'],
         ['Do we still need a CPA?', 'Yes, for the final federal and state income tax returns. We coordinate with your CPA, or refer one, and handle everything else on the tax side: Form 966, franchise tax, account closures and EIN closure.'],
+        ['We have venture debt. Does that change things?', 'Yes. The lender usually has a lien on everything, including the IP, and can sweep the bank account if it calls a default. We talk to the lender early, before anything is announced, and get a consent or payoff letter in place before any sale.'],
+        ['What do investors get for their taxes?', 'A 1099-DIV for liquidating distributions of $600 or more, and a closing package showing the company is dissolved and their shares are worthless. Their CPA uses it for a capital loss, or an ordinary loss of up to $50,000 ($100,000 joint) under §1244 for original individual holders in companies that raised $1M or less.'],
         ['What if we just stop paying the Delaware fees?', 'The state eventually voids the company, but the franchise tax, penalties and payroll and sales tax notices keep piling up, and the founders lose the clean record that a proper dissolution gives them.']
       ];
       $('faq-list').insertAdjacentHTML('beforeend', FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''));
@@ -328,12 +333,14 @@
         if (raised > 0 || inv > 0) pk = 1;
         if (emp > 0 || states > 1 || inv > 1 || raised > 1 || v('q-return') === 'yes') pk = Math.max(pk, raised > 0 || inv > 0 ? 2 : 1);
         if (raised === 0 && inv === 0 && emp === 0 && states === 0) pk = 0;
+        if (v('q-debt') === 'yes' && pk < 2) pk = 2;
         if (solvent === 'no' || suit) pk = 3;
-        const path = solvent === 'no' ? 'Likely path: ABC or a negotiated close. We\'d start with a solvency review.'
+        const path = solvent === 'no' ? (v('q-debt') === 'yes' ? 'Likely path: a lender-negotiated sale, ABC or negotiated close. We\'d start with a solvency review.' : 'Likely path: ABC or a negotiated close. We\'d start with a solvency review.')
           : v('q-assets') === 'yes' ? 'Likely path: sell assets, then dissolve.'
           : 'Likely path: dissolve and wind up.';
         const f = [];
         if (solvent !== 'yes') f.push('Solvency first: the board\'s duties shift toward creditors when the company can\'t pay everyone.');
+        if (v('q-debt') === 'yes') f.push('Lender first: get a consent, forbearance or payoff letter before announcing or selling anything.');
         if (suit) f.push('Pending or threatened claims: litigation hold, reserves, and possibly court-supervised dissolution.');
         if (emp === 3) f.push('75 or more employees: WARN and Cal-WARN notice rules may apply.');
         else if (emp > 0) f.push('Employees: final pay deadlines, COBRA, releases and option exercise windows.');
