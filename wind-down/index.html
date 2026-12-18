@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Startup Wind-Down | Nebo Legal</title>
+    <meta name="claude:search" content="A law firm service page for closing a startup: an animated six-step timeline, a clickable process explorer, expandable cards comparing dissolution, asset sale, lender foreclosure, ABC and bankruptcy, flat-fee packages, and a one-question-at-a-time readiness quiz that recommends a package. Navy, teal and white, in the style of a boutique startup law firm website." />
+    <meta name="description" content="Close your startup cleanly with counsel, at a flat fee: approvals, Delaware dissolution, state and tax accounts, employees, creditors, asset sales and investor payouts." />
+    <link rel="canonical" href="https://nebo.legal/wind-down/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/style.css" />
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+      .wd h2, .wd h3 { text-transform: none; letter-spacing: normal; }
+      .wd section { scroll-margin-top: 130px; }
+
+      /* Hero */
+      .wd-hero { padding: 130px 0 72px; background: radial-gradient(1200px 500px at 85% 10%, #17345A 0%, var(--navy) 60%); color: #fff; overflow: hidden; }
+      .wd-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
+      .wd-kicker { color: var(--teal-light); font-weight: 500; margin-bottom: 14px; display: block; }
+      .wd-hero h1 { font: 500 clamp(2.3rem, 4.8vw, 3.5rem)/1.06 'Playfair Display', Georgia, serif; margin-bottom: 20px; max-width: 16ch; }
+      .wd-hero p.lead2 { color: var(--text-on-dark); font-size: 1.12rem; max-width: 46ch; margin-bottom: 30px; }
+      .wd-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .wd-count { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 14px 18px; max-width: 470px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(196,162,101,.4); }
+      .wd-count b { font: 500 2.2rem/1 'Playfair Display', Georgia, serif; color: var(--gold); min-width: 2ch; text-align: center; }
+      .wd-count span { color: #fff; font-size: .95rem; line-height: 1.4; }
+      .wd-rail { position: relative; list-style: none; margin: 0; padding: 22px; border-radius: 22px; background: rgba(19,43,74,.85); border: 1px solid var(--line-dark); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+      .wd-rail::before { content: ""; position: absolute; left: 43px; top: 44px; bottom: 44px; width: 2px; background: var(--line-dark); }
+      .wd-rail::after { content: ""; position: absolute; left: 43px; top: 44px; width: 2px; height: calc((100% - 88px) * var(--fill, 0)); background: var(--teal-light); transition: height .6s var(--ease); }
+      .wd-rail li { position: relative; z-index: 1; }
+      .wd-rail button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 10px 10px; border-radius: 14px; cursor: pointer; transition: background .3s, transform .3s var(--ease); }
+      .wd-rail button:hover, .wd-rail li.on button { background: rgba(255,255,255,.07); transform: translateX(4px); }
+      .wd-rail button:focus-visible { outline: 3px solid var(--teal-light); }
+      .wd-rail .dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); border: 2px solid var(--teal); color: #fff; font-weight: 600; transition: background .3s, transform .3s var(--ease), box-shadow .3s; }
+      .wd-rail li.on .dot { background: var(--teal); transform: scale(1.1); box-shadow: 0 0 0 6px rgba(75,163,163,.2); }
+      .wd-rail .t { color: #fff; font-weight: 500; line-height: 1.25; }
+      .wd-rail .t small { display: block; color: var(--text-on-dark); font-weight: 400; font-size: .86rem; }
+      .wd-rail .w { color: var(--gold); font-size: .84rem; white-space: nowrap; }
+      .js .wd-rail li { opacity: 0; transform: translateY(12px); animation: wdIn .6s var(--ease) forwards; animation-delay: calc(.25s + var(--i) * .12s); }
+      @keyframes wdIn { to { opacity: 1; transform: none; } }
+
+      /* Jump nav */
+      .wd-jump { position: sticky; top: 72px; z-index: 40; background: rgba(250,250,247,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+      .wd-jump .container { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+      .wd-jump a { flex: none; padding: 8px 16px; border-radius: 60px; font-weight: 500; color: var(--navy); transition: background .25s, color .25s; }
+      .wd-jump a:hover { background: var(--bg-alt); }
+      .wd-jump a.on { background: var(--navy); color: #fff; }
+
+      .wd-sec { padding: 90px 0; }
+      .wd-sec.alt { background: var(--bg-alt); }
+      .wd-h { font: 500 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 'Playfair Display', Georgia, serif; color: var(--navy); margin-bottom: 10px; }
+      .wd-sub { color: var(--text-light); max-width: 56ch; margin-bottom: 36px; }
+
+      /* Process explorer */
+      .wd-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 26px; }
+      .wd-tabs::before { content: ""; position: absolute; left: 8%; right: 8%; top: 27px; height: 2px; background: var(--line); }
+      .wd-tab { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: 8px; padding: 4px; text-align: center; cursor: pointer; border-radius: 12px; }
+      .wd-tab .dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--line); color: var(--navy); font-weight: 600; font-size: 1.05rem; transition: all .35s var(--ease); }
+      .wd-tab span { font-weight: 500; color: var(--text-light); font-size: .95rem; line-height: 1.25; transition: color .3s; }
+      .wd-tab:hover .dot { border-color: var(--teal); transform: translateY(-3px); }
+      .wd-tab[aria-selected="true"] .dot { background: var(--teal); border-color: var(--teal); color: #fff; transform: scale(1.12); box-shadow: 0 10px 24px rgba(58,140,140,.35); }
+      .wd-tab[aria-selected="true"] span { color: var(--navy); }
+      .wd-tab:focus-visible { outline: 3px solid var(--teal); }
+      .wd-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 34px; box-shadow: var(--shadow-md); }
+      .wd-panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+      .wd-panel h3 { font: 500 1.8rem 'Playfair Display', Georgia, serif; color: var(--navy); }
+      .wd-panel .wk { color: var(--teal); font-weight: 600; }
+      .wd-tasks { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 26px; }
+      .wd-tasks li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); animation: wdIn .45s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+      .wd-tasks li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--teal); }
+      .wd-tasks .lb { margin-left: auto; flex: none; font-size: .72rem; font-weight: 600; color: var(--navy); background: #E3EFEF; padding: 2px 9px; border-radius: 60px; margin-top: 3px; }
+      .wd-panel-foot { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 22px; }
+      .wd-link { all: unset; cursor: pointer; color: var(--teal); font-weight: 600; border-bottom: 2px solid transparent; transition: border-color .2s; }
+      .wd-link:hover, .wd-link:focus-visible { border-color: var(--teal); }
+      .wd-arrows { display: flex; gap: 8px; }
+      .wd-arrows button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--navy); font-size: 1.1rem; cursor: pointer; transition: all .25s var(--ease); }
+      .wd-arrows button:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+      .wd-legend { margin-top: 16px; font-size: .9rem; color: var(--text-light); }
+      .wd-legend .lb { font-size: .72rem; font-weight: 600; color: var(--navy); background: #E3EFEF; padding: 2px 9px; border-radius: 60px; }
+
+      /* Option cards */
+      .wd-paths { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; align-items: start; }
+      .wd-path { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+      .wd-path:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+      .wd-path.open { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-glow); }
+      .wd-path > button { all: unset; box-sizing: border-box; width: 100%; padding: 22px 22px 18px; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) 32px; gap: 10px; border-radius: 18px; }
+      .wd-path > button:focus-visible { outline: 3px solid var(--teal); }
+      .wd-path h3 { font: 600 1.08rem 'Outfit', sans-serif; color: var(--navy); }
+      .wd-path p.when { color: var(--text-light); font-size: .93rem; line-height: 1.45; margin-top: 4px; }
+      .wd-path dl { margin: 0 22px 22px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 14px; font-size: .93rem; }
+      .wd-path dt { color: var(--text-light); }
+      .wd-path dd { margin: 0; color: var(--navy); font-weight: 500; }
+
+      /* Why */
+      .wd-why { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+      .wd-why div { background: var(--surface); border-radius: 18px; padding: 26px; border: 1px solid var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
+      .wd-why div:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+      .wd-why svg { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: #E3EFEF; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+      .wd-why h3 { font: 600 1.05rem 'Outfit', sans-serif; color: var(--navy); margin-bottom: 4px; }
+      .wd-why p { color: var(--text-light); font-size: .95rem; line-height: 1.5; }
+
+      /* Packages */
+      .wd-pk { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; align-items: stretch; }
+      .wd-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; display: flex; flex-direction: column; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+      .wd-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+      .wd-card h3 { font: 600 1.08rem 'Outfit', sans-serif; color: var(--navy); }
+      .wd-card .fit { font-size: .9rem; color: var(--text-light); margin: 4px 0 14px; min-height: 2.9em; line-height: 1.45; }
+      .wd-card .price { font: 500 2rem 'Playfair Display', Georgia, serif; color: var(--navy); margin-bottom: 14px; }
+      .wd-card .price small { font: 400 .85rem 'Outfit', sans-serif; color: var(--text-light); }
+      .wd-card ul { list-style: none; display: grid; gap: 8px; font-size: .92rem; line-height: 1.4; flex: 1; }
+      .wd-card li { display: flex; gap: 8px; }
+      .wd-card li::before { content: "✓"; color: var(--teal); font-weight: 700; }
+      .wd-card.rec { border: 2px solid var(--teal); box-shadow: 0 0 0 6px var(--teal-glow), var(--shadow-lg); transform: translateY(-6px); }
+      .wd-card .badge { position: absolute; top: -13px; left: 22px; background: var(--teal); color: #fff; font-size: .78rem; font-weight: 600; padding: 4px 12px; border-radius: 60px; animation: wdPulse 2s ease-in-out infinite; }
+      @keyframes wdPulse { 50% { box-shadow: 0 0 0 8px rgba(58,140,140,0); } 0%, 100% { box-shadow: 0 0 0 0 rgba(58,140,140,.45); } }
+      .wd-fine { font-size: .88rem; color: var(--text-light); margin-top: 22px; max-width: 76ch; }
+
+      /* Quiz */
+      .wd-quiz { max-width: 760px; margin: 0 auto; background: var(--navy); color: #fff; border-radius: 26px; padding: 36px; box-shadow: var(--shadow-lg); overflow: hidden; }
+      .wd-qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--text-on-dark); font-size: .92rem; }
+      .wd-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; margin-bottom: 30px; }
+      .wd-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--teal-light)); border-radius: 6px; transition: width .45s var(--ease); }
+      .wd-q { min-height: 250px; }
+      .wd-q.go { animation: wdSlide .4s var(--ease); }
+      @keyframes wdSlide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+      .wd-q h3 { font: 500 clamp(1.4rem, 2.6vw, 1.8rem)/1.2 'Playfair Display', Georgia, serif; margin-bottom: 22px; }
+      .wd-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .wd-chip { min-height: 50px; padding: 0 22px; border-radius: 60px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font: 500 1rem 'Outfit', sans-serif; cursor: pointer; transition: all .22s var(--ease); }
+      .wd-chip:hover { border-color: var(--teal-light); background: rgba(75,163,163,.15); transform: translateY(-2px); }
+      .wd-chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
+      .wd-chip:focus-visible, .wd-back:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .wd-back { all: unset; cursor: pointer; color: var(--text-on-dark); font-weight: 500; padding: 6px 2px; }
+      .wd-back:hover { color: #fff; }
+      .wd-back[hidden] { display: none; }
+      .wd-res .pk { font: 500 clamp(1.8rem, 3.4vw, 2.4rem)/1.1 'Playfair Display', Georgia, serif; margin: 4px 0 6px; }
+      .wd-res .pk em { font-style: normal; color: var(--gold); }
+      .wd-res .path { color: var(--text-on-dark); margin-bottom: 20px; }
+      .wd-res ul { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
+      .wd-res li { padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.06); border-left: 3px solid var(--gold); font-size: .96rem; line-height: 1.45; animation: wdIn .5s var(--ease) both; animation-delay: calc(.2s + var(--i) * 90ms); }
+      .wd-res .lbl { color: var(--teal-light); font-weight: 500; font-size: .92rem; }
+      .wd-res .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* FAQ */
+      .wd-faq { max-width: 820px; }
+      .wd-qa { border-bottom: 1px solid var(--line); }
+      .wd-qa > button { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-weight: 500; font-size: 1.08rem; color: var(--navy); }
+      .wd-qa > button:focus-visible { outline: 3px solid var(--teal); }
+      .wd-qa p { color: var(--text-light); padding-bottom: 20px; max-width: 68ch; }
+
+      .wd-end { background: var(--navy); color: #fff; padding: 84px 0; text-align: center; }
+      .wd-end h2 { font: 500 clamp(1.9rem, 3.4vw, 2.6rem) 'Playfair Display', Georgia, serif; margin-bottom: 12px; }
+      .wd-end p { color: var(--text-on-dark); margin: 0 auto 26px; max-width: 46ch; }
+
+      @media (max-width: 960px) {
+        .wd-hero-grid { grid-template-columns: minmax(0,1fr); }
+        .wd-paths, .wd-why { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .wd-pk { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 26px; }
+      }
+      @media (max-width: 680px) {
+        .wd-tabs { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 16px; }
+        .wd-tabs::before { display: none; }
+        .wd-tasks, .wd-paths, .wd-why, .wd-pk { grid-template-columns: minmax(0,1fr); }
+        .wd-panel, .wd-quiz { padding: 24px 20px; }
+        .wd-sec { padding: 64px 0; }
+        .wd-rail .w { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wd *, .wd *::before, .wd *::after { animation: none !important; transition: none !important; }
+        .js .rv, .js .wd-rail li { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header scrolled" id="site-header">
+      <div class="container">
+        <div class="nav-wrap">
+          <a class="brand" href="/" aria-label="Nebo Legal home">
+            <span class="brand-mark">Nebo</span><span class="brand-sub">Legal</span>
+          </a>
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/#services">Services</a>
+            <a href="/handbook/">Handbook</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#approach">Approach</a>
+            <a href="/#about">About</a>
+            <a href="/#contact" class="btn btn-small btn-primary">Contact</a>
+          </nav>
+          <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="/#services" class="mobile-nav-link">Services</a>
+      <a href="/handbook/" class="mobile-nav-link">Handbook</a>
+      <a href="/blog/" class="mobile-nav-link">Blog</a>
+      <a href="/#approach" class="mobile-nav-link">Approach</a>
+      <a href="/#about" class="mobile-nav-link">About</a>
+      <a href="/#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <main class="wd">
+      <section class="wd-hero">
+        <div class="container wd-hero-grid">
+          <div>
+            <span class="wd-kicker">Startup wind-down</span>
+            <h1>Close your company cleanly, with a lawyer in the room.</h1>
+            <p class="lead2">One flat fee covers every filing, notice and payout, plus the legal advice that protects your board.</p>
+            <div class="wd-ctas">
+              <a class="nl-btn p" href="#check">Take the 2-minute check <i>→</i></a>
+              <a class="nl-btn o" href="https://calendly.com/nebo-legal">Book a call</a>
+            </div>
+            <div class="wd-count" id="count">
+              <b id="count-n">—</b>
+              <span id="count-t">Filing a Delaware dissolution before December 31 can save a full year of franchise tax and fees.</span>
+            </div>
+          </div>
+          <ol class="wd-rail" id="rail" aria-label="The six steps of a wind-down"></ol>
+        </div>
+      </section>
+
+      <nav class="wd-jump" aria-label="On this page">
+        <div class="container" id="jump">
+          <a href="#process">Process</a><a href="#paths">Your options</a><a href="#why">Why counsel</a><a href="#packages">Packages</a><a href="#check">Readiness check</a><a href="#faq">FAQ</a>
+        </div>
+      </nav>
+
+      <section class="wd-sec paper" id="process">
+        <div class="container">
+          <h2 class="wd-h rv">How a wind-down runs</h2>
+          <p class="wd-sub rv">Six steps over roughly two to three months for a funded Delaware company. Tap a step to see the work.</p>
+          <div class="wd-tabs rv" role="tablist" id="tabs" aria-label="Wind-down steps"></div>
+          <div class="wd-panel rv" role="tabpanel" id="panel" aria-live="polite"></div>
+          <p class="wd-legend rv"><span class="lb">Lawyer</span> marks work that needs legal judgment. Filing services send these back to you.</p>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="paths">
+        <div class="container">
+          <h2 class="wd-h rv">Six ways out</h2>
+          <p class="wd-sub rv">The right one depends on what you owe, what you own and who controls the process. Tap a card for details.</p>
+          <div class="wd-paths" id="path-list"></div>
+          <div class="nl-note rv"><b>Ask a lawyer when…</b>the company can't pay everyone, a lender holds a lien, or a founder or investor wants to buy the IP.</div>
+        </div>
+      </section>
+
+      <section class="wd-sec" id="why">
+        <div class="container">
+          <h2 class="wd-h rv">Why counsel, not just a filing service</h2>
+          <p class="wd-sub rv">The parts of a shutdown that put founders and directors at risk are legal questions.</p>
+          <div class="wd-why" id="why-list"></div>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="packages">
+        <div class="container">
+          <h2 class="wd-h rv">Flat-fee packages</h2>
+          <p class="wd-sub rv">No hourly surprises. The readiness check below picks the right one for you.</p>
+          <div class="wd-pk" id="pk"></div>
+          <p class="wd-fine rv">State fees and taxes are passed through at cost. Your CPA prepares the final income tax returns, and we coordinate. Litigation and court-supervised dissolutions are quoted separately.</p>
+        </div>
+      </section>
+
+      <section class="wd-sec" id="check">
+        <div class="container">
+          <h2 class="wd-h rv" style="text-align:center">Readiness check</h2>
+          <p class="wd-sub rv" style="text-align:center;margin-inline:auto">Eleven quick taps. Nothing you choose is sent anywhere.</p>
+          <div class="wd-quiz rv" id="quiz">
+            <div class="wd-qtop"><span id="q-step">Question 1 of 11</span><button class="wd-back" id="q-back" hidden>← Back</button></div>
+            <div class="wd-bar"><i id="q-bar"></i></div>
+            <div class="wd-q" id="q-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wd-sec alt" id="faq">
+        <div class="container">
+          <h2 class="wd-h rv">Questions founders ask</h2>
+          <p class="wd-sub rv">More in the <a href="/handbook/#winding-down" style="color:var(--teal);font-weight:600">Founders Handbook: Winding down</a>.</p>
+          <div class="wd-faq" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="wd-end">
+        <div class="container">
+          <h2>Closing is a decision, not a failure.</h2>
+          <p>A 30-minute call is free and confidential. We'll tell you the right path, the cost and what to do this month.</p>
+          <a class="nl-btn p" href="https://calendly.com/nebo-legal">Book a call <i>→</i></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">Nebo <span style="opacity:0.5;font-weight:400">Legal</span></div>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/#services">Services</a>
+            <a href="/handbook/">Handbook</a>
+            <a href="/wind-down/">Wind-downs</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#contact">Contact</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/privacy.html">Privacy</a>
+          </div>
+        </div>
+        <p class="footer-legal">
+          &copy; <span id="year"></span> Nebo Legal, P.C. &mdash;
+          Attorney Advertising. This website provides general information only and does not constitute legal advice.
+          Your access to or use of the Website or any portion thereof, including but not limited to any email links or other contact information listed for Nebo Legal attorneys, does not create an attorney-client relationship between you and Nebo Legal. Your transmission or communication of any information, whatever its nature, does not create an attorney-client relationship between you and Nebo Legal and does not invoke any attorney-client privilege. Nebo Legal only enters into attorney-client relationships after undertaking certain procedures unrelated to the Website, in accordance with its own policies and the rules and regulations of the State Bar of California.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+    {
+      const $ = id => document.getElementById(id);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('year').textContent = new Date().getFullYear();
+
+      const hamburger = $('hamburger'), mobileNav = $('mobile-nav');
+      hamburger.addEventListener('click', () => { const open = mobileNav.classList.toggle('open'); hamburger.classList.toggle('active'); hamburger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+      mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileNav.classList.remove('open'); hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }));
+
+      // Year-end countdown (shown October to December)
+      const now = new Date(), y = now.getFullYear();
+      const days = Math.ceil((new Date(y, 11, 31) - new Date(y, now.getMonth(), now.getDate())) / 864e5);
+      if (now.getMonth() >= 9 && days >= 0) {
+        $('count-n').textContent = days;
+        $('count-t').textContent = (days === 1 ? 'day' : 'days') + ' left to file a Delaware dissolution this year and skip next year\'s franchise tax and fees.';
+      } else {
+        $('count-n').textContent = '12/31';
+        $('count-t').textContent = 'Filing a Delaware dissolution before year-end can save a full year of franchise tax and fees.';
+      }
+
+      // [step, subtitle, weeks, core tasks, more tasks]; tasks starting with ! need legal judgment
+      const STEPS = [
+        ['Decide', 'Solvency, path, budget', 'Week 0–1',
+          ['!Can the company pay everyone it owes?', '!Pick the path out', '!Lender consent or payoff letter', 'Inventory entities, states, contracts and IP', 'Budget, and an investor ask if short'],
+          ['!Litigation hold if a claim is likely', '!Name who runs things after you leave', 'Lien search and creditor list', 'Subsidiaries wound down separately']],
+        ['Approve', 'Board, stockholders, IRS', 'Week 1–2',
+          ['!Board consent and plan of liquidation', '!Stockholder consent, including class votes', '!SAFE and note terms reviewed', 'IRS Form 966 within 30 days', 'D&O tail policy decision'],
+          ['!Insider deals approved under DGCL §144', '!Charter check: exculpation and indemnification', '!Escrow or earn-out? Adopt the plan before signing', 'Clean minutes for every decision']],
+        ['People', 'Notices, pay, benefits', 'Week 1–4',
+          ['Notice order: investors, team, customers', '!WARN and Cal-WARN check', 'Final pay and PTO on time', 'COBRA and benefits wind-down', '!Separation agreements and releases'],
+          ['Option holders told their deadlines', '!Earlier layoffs can count toward WARN', 'Payroll timed to keep one more month of health coverage']],
+        ['Assets & creditors', 'Sell, settle, reserve', 'Week 2–8',
+          ['Collect receivables before announcing', '!Sell code, domain, IP and data', '!Creditor notices: §280 or §281(b)', '!Settlements with written releases', '!Reserves for likely claims'],
+          ['Lien releases (UCC-3)', '!A defensible price and process', 'Recover deposits; cancel subscriptions']],
+        ['File & close', 'Delaware, states, tax', 'Week 2–10',
+          ['Delaware franchise tax brought current', 'Certificate of dissolution', 'Withdrawals in other states', 'Payroll and sales tax accounts closed', 'Final returns with your CPA'],
+          ['Final franchise filing at the lower amount', 'Use any R&D payroll credit before the last payroll', 'Licenses and registered agent cancelled']],
+        ['Distribute', 'Payouts and records', 'Week 6–12+',
+          ['!Waterfall: preferences, SAFEs, common', '!Creditors and trust taxes paid first', 'Payouts with wire confirmations', 'Investor closing package', 'Records archived'],
+          ['1099-DIV for payouts of $600 or more', '!Property handed out in kind is taxed', 'QSBS and §1244 notes with your CPA', 'Bank and card accounts closed in writing']]
+      ];
+
+      const rail = $('rail');
+      rail.innerHTML = STEPS.map((s, i) => `<li style="--i:${i}"><button type="button" data-i="${i}"><span class="dot">${i + 1}</span><span class="t">${s[0]}<small>${s[1]}</small></span><span class="w">${s[2]}</span></button></li>`).join('');
+      const railItems = [...rail.children];
+      let hi = 0, timer = null;
+      const lightRail = i => { railItems.forEach((li, k) => li.classList.toggle('on', k === i)); rail.style.setProperty('--fill', i / (STEPS.length - 1)); };
+      const cycle = () => { if (calm) return; clearInterval(timer); timer = setInterval(() => { hi = (hi + 1) % STEPS.length; lightRail(hi); }, 2200); };
+      lightRail(0); setTimeout(cycle, 1200);
+      rail.addEventListener('mouseenter', () => clearInterval(timer));
+      rail.addEventListener('mouseleave', cycle);
+      rail.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i, true); $('process').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); });
+
+      // Process explorer
+      const tabs = $('tabs'), panel = $('panel');
+      tabs.innerHTML = STEPS.map((s, i) => `<button type="button" class="wd-tab" role="tab" id="tab-${i}" aria-controls="panel" data-i="${i}"><span class="dot">${i + 1}</span><span>${s[0]}</span></button>`).join('');
+      let cur = 0, more = false;
+      const li = (t, i) => t[0] === '!' ? `<li style="--i:${i}">${t.slice(1)}<span class="lb">Lawyer</span></li>` : `<li style="--i:${i}">${t}</li>`;
+      function show(i, focus) {
+        cur = (i + STEPS.length) % STEPS.length;
+        const [n, , w, core, extra] = STEPS[cur];
+        tabs.querySelectorAll('.wd-tab').forEach((b, k) => { b.setAttribute('aria-selected', k === cur); b.tabIndex = k === cur ? 0 : -1; });
+        const list = more ? core.concat(extra) : core;
+        panel.setAttribute('aria-labelledby', 'tab-' + cur);
+        panel.innerHTML = `<div class="wd-panel-top"><h3>${cur + 1}. ${n}</h3><span class="wk">${w}</span></div>
+          <ul class="wd-tasks">${list.map(li).join('')}</ul>
+          <div class="wd-panel-foot"><button type="button" class="wd-link" id="more">${more ? 'Show fewer' : 'Show ' + extra.length + ' more tasks'}</button>
+          <div class="wd-arrows"><button type="button" id="prev" aria-label="Previous step">←</button><button type="button" id="next" aria-label="Next step">→</button></div></div>`;
+        if (focus) $('tab-' + cur).focus({ preventScroll: true });
+      }
+      tabs.addEventListener('click', e => { const b = e.target.closest('.wd-tab'); if (b) show(+b.dataset.i); });
+      tabs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1, true); if (e.key === 'ArrowLeft') show(cur - 1, true); });
+      panel.addEventListener('click', e => {
+        if (e.target.id === 'more') { more = !more; show(cur); }
+        if (e.target.id === 'prev') show(cur - 1);
+        if (e.target.id === 'next') show(cur + 1);
+      });
+      show(0);
+
+      // Option cards: [name, best when, control, timing, our role]
+      const PATHS = [
+        ['Dissolve and wind up', 'You can pay or settle what you owe', 'Founders and board', '1–3 months', 'We run all of it'],
+        ['Sell, then dissolve', 'Someone will pay for the code, data, IP or team', 'Founders and board', '2–4 months', 'Sale, approvals, then the wind-down'],
+        ['Lender foreclosure', 'A lender holds a lien on the IP and is owed more than it is worth', 'The lender', '1–3 months', 'Negotiate with the lender, protect the board'],
+        ['Assignment for benefit of creditors', 'Insolvent, with real assets and creditors who may fight', 'An independent assignee (Delaware now has its own statute)', '3–6 months', 'Advise the board, prepare the handoff'],
+        ['Chapter 11 or Subchapter V', 'A business worth saving or selling as a going concern', 'Management, with the court', '3–12 months', 'Coordinate with restructuring counsel'],
+        ['Chapter 7', 'Deeply insolvent, or founders signed personal guarantees', 'A court trustee', '6+ months', 'Refer bankruptcy counsel, protect the directors']
+      ];
+      $('path-list').innerHTML = PATHS.map(([n, b, c, t, r], i) => `<div class="wd-path rv" style="--d:${i % 3}"><button type="button" aria-expanded="false" aria-controls="pd-${i}"><span><h3>${n}</h3><p class="when">${b}</p></span><span class="nl-pm" aria-hidden="true">+</span></button>
+        <div class="nl-fold" id="pd-${i}"><div><dl><dt>Control</dt><dd>${c}</dd><dt>Timing</dt><dd>${t}</dd><dt>Our role</dt><dd>${r}</dd></dl></div></div></div>`).join('');
+      $('path-list').addEventListener('click', e => {
+        const b = e.target.closest('.wd-path > button'); if (!b) return;
+        const open = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open);
+      });
+
+      const ICON = {
+        shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/>',
+        lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+        bank: '<path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/>',
+        people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 100-6M21 20c0-2.6-1.7-4.8-4-5.6"/>',
+        receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"/>',
+        flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+      };
+      const WHY = [
+        ['shield', 'Directors protected', 'We set the claims route and reserves so paying stockholders never comes back on the board.'],
+        ['lock', 'Privileged advice', 'Solvency, a tough creditor or a co-founder dispute: talk it through with your lawyer, protected.'],
+        ['bank', 'Lenders and insiders', 'We get the lender\'s consent and clear any founder or VC purchase of the IP.'],
+        ['people', 'Employees handled right', 'WARN, final pay deadlines and releases that hold up.'],
+        ['receipt', 'No personal tax traps', 'Payroll and sales taxes cleared before money leaves, so they never become yours.'],
+        ['flag', 'One team, one fee', 'From the first board call to the last investor wire, with your CPA looped in.']
+      ];
+      $('why-list').innerHTML = WHY.map(([ic, h, p], i) => `<div class="rv" style="--d:${i % 3}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+      const PK = [
+        ['Dormant close', 'Never raised, no employees', 1500, ['Approvals and plan', 'Delaware filings and franchise tax', 'Form 966 and EIN closure', 'Closing binder']],
+        ['Funded, simple', 'Up to $1M raised, 5 or fewer investors', 4500, ['Everything in Dormant', 'SAFE and note review', 'Investor notices and releases', 'Up to 3 state withdrawals']],
+        ['Funded, full', 'Employees, several states, money to return', 8500, ['Everything in Simple', 'Employees and WARN', 'Creditors and reserves', 'Payouts and asset sale']],
+        ['Complex or insolvent', 'Lawsuits, disputed claims, ABC', 0, ['Solvency and path analysis', 'Board advice near insolvency', 'Creditor negotiation', 'Quoted after a first call']]
+      ];
+      const money = n => '$' + n.toLocaleString('en-US');
+      const drawPk = rec => { $('pk').innerHTML = PK.map(([n, f, p, items], i) =>
+        `<div class="wd-card rv in${i === rec ? ' rec' : ''}" style="--d:${i}">${i === rec ? '<span class="badge">Recommended for you</span>' : ''}<h3>${n}</h3><div class="fit">${f}</div><div class="price">${p ? money(p) + ' <small>flat</small>' : 'Custom'}</div><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join(''); };
+      drawPk(-1);
+      $('pk').querySelectorAll('.wd-card').forEach(c => c.classList.remove('in'));
+
+      // Readiness quiz
+      const Q = [
+        ['entity', 'What kind of company is it?', [['de', 'Delaware C-corp'], ['ca', 'California corp'], ['llc', 'LLC'], ['other', 'Other / not sure']]],
+        ['raised', 'How much outside money did you raise?', [['0', 'None'], ['1', 'Under $1M'], ['2', '$1M to $3M'], ['3', 'Over $3M']]],
+        ['inv', 'How many investors and SAFE holders?', [['0', 'None'], ['1', '1 to 5'], ['2', '6 to 30'], ['3', '31 or more']]],
+        ['emp', 'W-2 employees, ever?', [['0', 'None'], ['1', '1 to 9'], ['2', '10 to 74'], ['3', '75 or more']]],
+        ['states', 'Other states with payroll or registration?', [['0', 'None'], ['1', '1 to 3'], ['2', '4 or more']]],
+        ['solvent', 'Can the company pay all its debts?', [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']]],
+        ['debt', 'Any venture debt or bank loan?', [['no', 'No'], ['yes', 'Yes']]],
+        ['suit', 'Any lawsuits, pending or threatened?', [['no', 'No'], ['yes', 'Yes']]],
+        ['assets', 'Anything worth selling: code, domain, IP, data?', [['no', 'No'], ['yes', 'Yes']]],
+        ['ret', 'Will money go back to investors?', [['no', 'No'], ['unsure', 'Not sure'], ['yes', 'Yes']]],
+        ['when', 'When do you want to be done?', [['ye', 'Before year-end'], ['q', 'Within a quarter'], ['ns', 'Not sure yet']]]
+      ];
+      let qs = { i: 0, a: {} };
+      const body = $('q-body');
+      function result(a) {
+        const raised = +a.raised, inv = +a.inv, emp = +a.emp, states = +a.states, funded = raised > 0 || inv > 0;
+        let pk = funded ? 1 : 0;
+        if (emp > 0 || states > 1 || inv > 1 || raised > 1 || a.ret === 'yes') pk = funded ? 2 : Math.max(pk, 1);
+        if (!funded && emp === 0 && states === 0) pk = 0;
+        if (a.debt === 'yes' && pk < 2) pk = 2;
+        if (a.solvent === 'no' || a.suit === 'yes') pk = 3;
+        const path = a.solvent === 'no' ? (a.debt === 'yes' ? 'Likely path: a lender-negotiated sale, ABC or negotiated close.' : 'Likely path: an ABC or negotiated close.')
+          : a.assets === 'yes' ? 'Likely path: sell the assets, then dissolve.' : 'Likely path: dissolve and wind up.';
+        const f = [];
+        if (a.solvent !== 'yes') f.push('Solvency first. The board has to consider creditors when the company can\'t pay everyone.');
+        if (a.debt === 'yes') f.push('Lender first. Get a consent or payoff letter before announcing or selling anything.');
+        if (a.suit === 'yes') f.push('Pending claims mean a litigation hold, reserves and maybe a court-supervised route.');
+        if (emp === 3) f.push('With 75 or more employees, WARN notice rules may apply.');
+        else if (emp > 0) f.push('Employees: final pay deadlines, COBRA, releases and option windows.');
+        if (states > 0) f.push('Other states: withdrawals and tax account closures, with clearance in some.');
+        if (inv > 0) f.push('Check voting thresholds and SAFE terms before the board acts.');
+        if (a.assets === 'yes') f.push('Sell before anything is deleted or lapses, with a clean IP chain.');
+        if (a.ret !== 'no') f.push('Model the payout waterfall, and pay creditors and trust taxes first.');
+        if (a.entity === 'ca') f.push('California corporations wind up fully before filing the certificate.');
+        if (a.when === 'ye') f.push('File before December 31 to skip next year\'s fees.');
+        return { pk, path, f: f.length ? f.slice(0, 5) : ['Looks straightforward. We\'d confirm the approvals and file.'] };
+      }
+      function render(anim) {
+        const done = qs.i >= Q.length;
+        $('q-bar').style.width = (Math.min(qs.i, Q.length) / Q.length * 100) + '%';
+        $('q-back').hidden = qs.i === 0;
+        $('q-step').textContent = done ? 'Your result' : `Question ${qs.i + 1} of ${Q.length}`;
+        if (done) {
+          const r = result(qs.a), p = PK[r.pk];
+          body.innerHTML = `<div class="wd-res"><div class="lbl">Suggested package</div><div class="pk">${p[0]} <em id="res-price">${p[2] ? '$0' : 'Custom quote'}</em></div><div class="path">${r.path}</div>
+            <div class="lbl">What we'd look at first</div><ul>${r.f.map((x, i) => `<li style="--i:${i}">${x}</li>`).join('')}</ul>
+            <div class="row"><a class="nl-btn p" href="https://calendly.com/nebo-legal">Talk it through, free <i>→</i></a><button type="button" class="nl-btn o" id="q-again">Start over</button></div></div>`;
+          drawPk(r.pk);
+          if (p[2]) countUp($('res-price'), p[2]);
+        } else {
+          const [id, q, opts] = Q[qs.i];
+          body.innerHTML = `<h3>${q}</h3><div class="wd-chips" role="group" aria-label="${q}">${opts.map(([v, l]) => `<button type="button" class="wd-chip" data-v="${v}" aria-pressed="${qs.a[id] === v}">${l}</button>`).join('')}</div>`;
+        }
+        if (anim && !calm) { body.classList.remove('go'); void body.offsetWidth; body.classList.add('go'); }
+        window.claude?.hot?.snapshot?.(() => qs);
+      }
+      function countUp(el, to) {
+        if (calm) { el.textContent = money(to); return; }
+        const t0 = performance.now();
+        const step = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = money(Math.round(to * (1 - (1 - k) ** 3) / 50) * 50); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+        setTimeout(() => { el.textContent = money(to); }, 1200);
+      }
+      body.addEventListener('click', e => {
+        const c = e.target.closest('.wd-chip');
+        if (c) {
+          qs.a[Q[qs.i][0]] = c.dataset.v;
+          body.querySelectorAll('.wd-chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+          setTimeout(() => { qs.i++; render(true); body.querySelector('button')?.focus({ preventScroll: true }); }, calm ? 0 : 220);
+        }
+        if (e.target.id === 'q-again') { qs = { i: 0, a: {} }; drawPk(-1); render(true); }
+      });
+      $('q-back').addEventListener('click', () => { qs.i = Math.max(0, qs.i - 1); if (qs.i < Q.length) drawPk(-1); render(true); });
+      const boot = d => { if (d && d.a) qs = { i: d.i | 0, a: d.a }; render(false); };
+      window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+
+      // FAQ
+      const FAQ = [
+        ['How long does it take?', 'Two to four weeks for a company that never raised. Two to three months for a funded company with employees and several states, mostly waiting on states and the IRS.'],
+        ['Does dissolving wipe out our debts?', 'No. It is a process for paying or settling them in the right order. We negotiate and get written releases so claims close for good.'],
+        ['Am I personally liable for anything?', 'Usually not. The exceptions are personal guarantees, unpaid payroll or sales tax, and paying stockholders before creditors. Spotting these early is most of the job.'],
+        ['What happens to our SAFEs?', 'Most SAFEs pay holders back up to their purchase amount on dissolution, ahead of common, if money is left after creditors. We read yours and model it.'],
+        ['We have venture debt. Does that change things?', 'Yes. The lender usually has a lien on everything and can sweep the account on default. We talk to the lender first and get a consent or payoff letter before any sale.'],
+        ['What do investors get for their taxes?', 'A 1099-DIV for payouts of $600 or more and a closing package showing the company is dissolved. Their CPA uses it to claim the loss, including §1244 ordinary loss where it applies.'],
+        ['Can we just stop paying Delaware?', 'The state eventually voids the company, but taxes, penalties and payroll notices keep coming, and some can land on founders personally.']
+      ];
+      $('faq-list').innerHTML = FAQ.map(([q, a], i) => `<div class="wd-qa"><button type="button" aria-expanded="false" aria-controls="fa-${i}">${q}<span class="nl-pm" aria-hidden="true">+</span></button><div class="nl-fold" id="fa-${i}"><div><p>${a}</p></div></div></div>`).join('');
+      $('faq-list').addEventListener('click', e => {
+        const b = e.target.closest('.wd-qa > button'); if (!b) return;
+        const open = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open);
+      });
+
+      // Scroll reveal and active section in the jump bar
+      const reveal = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rv').forEach(el => reveal.observe(el));
+      const links = [...$('jump').querySelectorAll('a')];
+      const spy = new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      ['process', 'paths', 'why', 'packages', 'check', 'faq'].forEach(id => spy.observe($(id)));
+    }
+    </script>
+  </body>
+</html>

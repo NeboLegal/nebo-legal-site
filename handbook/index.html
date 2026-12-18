@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
     <link rel="stylesheet" href="/style.css" />
+    <script>document.documentElement.classList.add('js')</script>
     <style>
       /* Founders Handbook: page styles layered on the site's style.css */
       .hb-hero { padding: 150px 0 48px; border-bottom: 1px solid var(--line); }
@@ -130,6 +131,24 @@
       @media (prefers-reduced-motion: reduce) { .st, .st .o, .st .v { transition: none; } }
       @media (max-width: 960px) { .hb-body { grid-template-columns: 1fr; gap: 24px; } .hb-side { position: static; order: -1; } }
       @media (max-width: 700px) { .hb-hero { padding: 120px 0 36px; } .hb-tag { grid-column: 1; grid-row: auto; padding-top: 0; } .hb-link, .hb-item summary { grid-template-columns: 1fr; } }
+      /* Aligned with the shared site system (Dec 2026) */
+      :root { interpolate-size: allow-keywords; }
+      .hb-kicker { text-transform: none; letter-spacing: normal; font-size: .95rem; font-weight: 500; color: var(--teal); }
+      .hb-tag, .ba .tag, .ct th { text-transform: none; letter-spacing: normal; }
+      .hb-tag { font-size: .82rem; }
+      .hb-stages button, .hb-ckswitch button, .hb-ghost { transition: transform .25s var(--ease), background .25s, color .25s, border-color .25s; }
+      .hb-stages button:hover, .hb-ghost:hover { transform: translateY(-2px); border-color: var(--teal); }
+      .hb-stages button[aria-pressed="true"]:hover { border-color: var(--navy); }
+      .hb-item::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+      .hb-item[open]::details-content { height: auto; }
+      .hb-cta.nl-btn { display: flex; justify-content: center; }
+      .hb-ckswitch { flex-wrap: wrap; }
+      .hb-ckswitch button { white-space: nowrap; }
+      .hb-wd { margin-top: 18px; padding: 22px; border-radius: 18px; background: var(--navy); color: #fff; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: space-between; }
+      .hb-wd p { margin: 0; color: var(--text-on-dark); max-width: 46ch; }
+      .hb-wd p b { display: block; color: #fff; font: 500 1.25rem 'Playfair Display', Georgia, serif; margin-bottom: 2px; }
+      .hb-wd a.lnk { color: var(--teal-light); font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) { .hb-item::details-content { transition: none; } }
     </style>
   </head>
   <body>
@@ -209,6 +228,7 @@
               <button type="button" data-stage="formation" aria-pressed="false">Forming<small data-count="formation"></small></button>
               <button type="button" data-stage="seed" aria-pressed="false">Pre-seed &amp; seed<small data-count="seed"></small></button>
               <button type="button" data-stage="seriesA" aria-pressed="false">Series A<small data-count="seriesA"></small></button>
+              <button type="button" data-stage="windDown" aria-pressed="false">Winding down<small data-count="windDown"></small></button>
             </div>
           </div>
           <nav class="hb-strips" aria-label="Chapters">
@@ -218,6 +238,7 @@
             <a class="st" href="#series-a" style="--c:#C8EBD9;--k:#1E7A52"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M30 106h80" stroke="#1E7A52" stroke-width="5"/><rect x="40" y="76" width="14" height="30" fill="#fff" stroke="#1E7A52" stroke-width="5"/><rect x="63" y="58" width="14" height="48" fill="#fff" stroke="#1E7A52" stroke-width="5"/><rect x="86" y="36" width="14" height="70" fill="#fff" stroke="#1E7A52" stroke-width="5"/></svg><span class="v">Raising your Series A</span><span class="o"><b>Raising your Series A</b><span>NVCA documents, diligence, the pool shuffle</span></span></a>
             <a class="st" href="#governance" style="--c:#E2D6FF;--k:#5B3FB0"><svg viewBox="0 0 140 140" aria-hidden="true"><rect x="44" y="36" width="44" height="20" rx="5" transform="rotate(-30 66 46)" fill="#fff" stroke="#5B3FB0" stroke-width="5"/><path d="M74 60l24 30" stroke="#5B3FB0" stroke-width="7" stroke-linecap="round"/><path d="M30 106h52" stroke="#5B3FB0" stroke-width="5" stroke-linecap="round"/></svg><span class="v">Governance</span><span class="o"><b>Governance</b><span>Co-founders, deadlock, secondaries, information rights</span></span></a>
             <a class="st" href="#brand-ip" style="--c:#FFE3A8;--k:#A35F00"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M70 30l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#fff" stroke="#A35F00" stroke-width="5" stroke-linejoin="round"/></svg><span class="v">Brand, IP &amp; AI</span><span class="o"><b>Brand, IP &amp; AI</b><span>Trademarks and AI product issues</span></span></a>
+            <a class="st" href="#winding-down" style="--c:#D9DEE6;--k:#0C1D33"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="M38 56h64v48H38z" fill="#fff" stroke="#0C1D33" stroke-width="5" stroke-linejoin="round"/><path d="M38 56l10-18h44l10 18" fill="#fff" stroke="#0C1D33" stroke-width="5" stroke-linejoin="round"/><path d="M58 76h24" stroke="#0C1D33" stroke-width="5" stroke-linecap="round"/></svg><span class="v">Winding down</span><span class="o"><b>Winding down</b><span>Closing cleanly: options, duties, investors, timing</span></span></a>
           </nav>
         </div>
       </section>
@@ -225,7 +246,7 @@
       <div class="container hb-body">
         <div id="hb-chapters">
 
-          <section class="hb-ch" data-stage="formation" id="forming" style="--c:#FFD25E;--k:#B07D00">
+          <section class="hb-ch rv" data-stage="formation" id="forming" style="--c:#FFD25E;--k:#B07D00">
             <h2 class="h2">Forming the company</h2>
             <p>Set it up once, set it up right: entity, founder stock, vesting and the elections that only exist in the first 30 days.</p>
             <div class="hb-list">
@@ -273,7 +294,7 @@
             </div>
           </section>
 
-          <section class="hb-ch" data-stage="seed" id="team" style="--c:#BFD4FF;--k:#2257C4">
+          <section class="hb-ch rv" data-stage="seed" id="team" style="--c:#BFD4FF;--k:#2257C4">
             <h2 class="h2">Team, advisors &amp; equity</h2>
             <p>Who owns what you build, who counts as an employee, and how to hand out equity without surprises.</p>
             <div class="hb-list">
@@ -310,7 +331,7 @@
             </div>
           </section>
 
-          <section class="hb-ch" data-stage="seed" id="raising-seed" style="--c:#FFC9B8;--k:#C8441C">
+          <section class="hb-ch rv" data-stage="seed" id="raising-seed" style="--c:#FFC9B8;--k:#C8441C">
             <h2 class="h2">Raising pre-seed &amp; seed</h2>
             <p>SAFEs, the extras investors ask for, and what to have in order before money moves.</p>
             <div class="hb-list">
@@ -358,7 +379,7 @@
             </div>
           </section>
 
-          <section class="hb-ch" data-stage="seriesA" id="series-a" style="--c:#C8EBD9;--k:#1E7A52">
+          <section class="hb-ch rv" data-stage="seriesA" id="series-a" style="--c:#C8EBD9;--k:#1E7A52">
             <h2 class="h2">Raising your Series A</h2>
             <p>The standard documents, the diligence behind them, and the terms worth your attention.</p>
             <div class="hb-list">
@@ -395,7 +416,7 @@
             </div>
           </section>
 
-          <section class="hb-ch" data-stage="seriesA" id="governance" style="--c:#E2D6FF;--k:#5B3FB0">
+          <section class="hb-ch rv" data-stage="seriesA" id="governance" style="--c:#E2D6FF;--k:#5B3FB0">
             <h2 class="h2">Governance</h2>
             <p>Running the company with co-founders, a board and investors, including when things get hard.</p>
             <div class="hb-list">
@@ -458,12 +479,73 @@
             </div>
           </section>
 
-          <section class="hb-ch" data-stage="formation" id="brand-ip" style="--c:#FFE3A8;--k:#A35F00">
+          <section class="hb-ch rv" data-stage="formation" id="brand-ip" style="--c:#FFE3A8;--k:#A35F00">
             <h2 class="h2">Brand, IP &amp; AI</h2>
             <p>Protecting the name and the product.</p>
             <div class="hb-list">
               <a class="hb-item hb-link" href="/blog/trademark-basics-for-startups.html"><span class="hb-t">Trademark Basics for Startups</span><span class="hb-tag">Blog post</span><span class="hb-d">When to reserve a name, when to file, and what the USPTO process looks like.</span></a>
               <a class="hb-item hb-link" href="/blog/legal-issues-for-ai-startups.html"><span class="hb-t">Legal Issues for AI Startups</span><span class="hb-tag">Blog post</span><span class="hb-d">Training data, IP ownership, privacy, customer contracts and enterprise sales.</span></a>
+            </div>
+          </section>
+
+
+          <section class="hb-ch rv" data-stage="windDown" id="winding-down" style="--c:#D9DEE6;--k:#0C1D33">
+            <h2 class="h2">Winding down</h2>
+            <p>Closing a company is a decision, not a failure. Done right, it protects the board, the founders and your investors' tax losses.</p>
+            <div class="hb-list">
+              <details class="hb-item" id="wd-when" data-k="runway shut down close startup when to wind down">
+                <summary><span class="hb-t">When is it time to close?</span><span class="hb-tag new">New</span><span class="hb-d">Under about three months of runway, with no term sheet or buyer in sight, is the usual trigger.</span></summary>
+                <div class="hb-more">
+                  <ul><li>Decide while there is still cash to close properly. A funded wind-down needs a budget for legal fees, state fees, final returns and a D&amp;O tail.</li><li>If cash is short, investors often fund the close pro rata. Nobody is obligated to.</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-options" data-k="options abc assignment benefit creditors bankruptcy chapter 7 11 foreclosure sell assets">
+                <summary><span class="hb-t">What are my options besides dissolving?</span><span class="hb-tag">Decide</span><span class="hb-d">Sell the assets, then dissolve the company that is left.</span></summary>
+                <div class="hb-more">
+                  <ul><li>Let a secured lender foreclose on the IP.</li><li>An assignment for the benefit of creditors. Delaware adopted its own ABC statute in 2026.</li><li>Chapter 11 or Subchapter V, or Chapter 7.</li><li>The right one depends on what you owe, what you own and who controls the process.</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-duties" data-k="fiduciary duty insolvency creditors directors gheewalla quadrant">
+                <summary><span class="hb-t">What do directors owe creditors?</span><span class="hb-tag">Board</span><span class="hb-d">Duties still run to the company. There is no special duty in the "zone of insolvency."</span></summary>
+                <div class="hb-more">
+                  <ul><li>Once the company is actually insolvent, creditors can sue on its behalf.</li><li>Pay or reserve for creditors before any money goes to stockholders, and document every board decision.</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-safes" data-k="safe dissolution payout priority preferred common">
+                <summary><span class="hb-t">What happens to SAFEs on dissolution?</span><span class="hb-tag">Investors</span><span class="hb-d">Most post-money SAFEs repay holders up to their purchase amount if money is left after creditors.</span></summary>
+                <div class="hb-more">
+                  <ul><li>They rank with preferred stock and other SAFEs, and ahead of common.</li><li>Check the actual SAFE form and any side letters before promising anything.</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-buyback" data-k="founder buy ip code domain insider 144 conflict">
+                <summary><span class="hb-t">Can a founder buy the code or the domain?</span><span class="hb-tag">Board</span><span class="hb-d">Yes, but it is an insider deal.</span></summary>
+                <div class="hb-more">
+                  <ul><li>Get approval from disinterested directors or stockholders under DGCL §144, at a price you can defend.</li><li>Clear any lender lien first, and paper it with a short asset purchase and IP assignment.</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-taxes" data-k="investor tax loss 1099-div 1244 worthless stock">
+                <summary><span class="hb-t">What do investors need for their taxes?</span><span class="hb-tag">Investors</span><span class="hb-d">A 1099-DIV for liquidating payouts of $600 or more.</span></summary>
+                <div class="hb-more">
+                  <ul><li>A closing package showing the company is dissolved and the shares are worthless.</li><li>Original individual holders may qualify for a §1244 ordinary loss of up to $50,000 ($100,000 joint).</li></ul>
+                </div>
+              </details>
+
+              <details class="hb-item" id="wd-yearend" data-k="year end december 31 franchise tax annual report">
+                <summary><span class="hb-t">Why file before December 31?</span><span class="hb-tag">Timing</span><span class="hb-d">Filing the Delaware certificate of dissolution before year-end usually avoids the next year's franchise tax and annual report.</span></summary>
+                <div class="hb-more">
+                  <ul><li>California's $800 minimum tax works the same way for companies registered there.</li><li>Delaware does not accept filings on weekends or holidays, and the last week is busy. File early.</li></ul>
+                </div>
+              </details>
+            </div>
+            <div class="hb-note"><b>Ask a lawyer when…</b>the company can't pay everyone, a lender holds a lien, or anyone on the board wants to buy the assets.</div>
+            <div class="hb-wd">
+              <p><b>Is it time to close?</b>Eleven quick taps tell you the likely path, the right package and what to look at first. <a class="lnk" href="/wind-down/">See how a wind-down works</a></p>
+              <a class="nl-btn p" href="/wind-down/#check">Take the 2-minute check <i>→</i></a>
             </div>
           </section>
 
@@ -473,13 +555,13 @@
         <aside class="hb-side" aria-label="Your checklist">
           <section class="hb-box">
             <h2 id="hb-clh">Forming checklist</h2>
-            <div class="hb-ckswitch" id="hb-ckswitch" role="group" aria-label="Checklist stage"><button type="button" data-ck="formation" aria-pressed="true">Forming</button><button type="button" data-ck="seed" aria-pressed="false">Seed</button><button type="button" data-ck="seriesA" aria-pressed="false">Series A</button></div>
+            <div class="hb-ckswitch" id="hb-ckswitch" role="group" aria-label="Checklist stage"><button type="button" data-ck="formation" aria-pressed="true">Forming</button><button type="button" data-ck="seed" aria-pressed="false">Seed</button><button type="button" data-ck="seriesA" aria-pressed="false">Series A</button><button type="button" data-ck="windDown" aria-pressed="false">Wind-down</button></div>
             <p class="hb-next" id="hb-clp">Tick what you've done.</p>
             <div class="hb-bar" id="hb-bar"><i id="hb-fill"></i></div>
             <div id="hb-items"></div>
             <div class="hb-note r" id="hb-ready" hidden><b>You're ready.</b>Every item for this stage is done. Pick the next stage when you get there.</div>
           </section>
-          <a class="btn btn-primary hb-cta" href="https://calendly.com/nebo-legal">Book a Call</a>
+          <a class="nl-btn p hb-cta" href="https://calendly.com/nebo-legal">Book a call <i>→</i></a>
           <p class="hb-fine">General information, not legal advice. Last reviewed December 2026.</p>
         </aside>
       </div>
@@ -491,8 +573,11 @@
           <div class="footer-brand">Nebo <span style="opacity:0.5;font-weight:400">Legal</span></div>
           <div class="footer-links">
             <a href="/">Home</a>
+            <a href="/#services">Services</a>
             <a href="/handbook/">Handbook</a>
+            <a href="/wind-down/">Wind-downs</a>
             <a href="/blog/">Blog</a>
+            <a href="/#contact">Contact</a>
             <a href="/terms.html">Terms</a>
             <a href="/privacy.html">Privacy</a>
           </div>
@@ -525,9 +610,10 @@
       const CHECK = {
         formation: ['File each 83(b) within 30 days', 'Issue founder stock to every founder', 'Put every founder on vesting', 'Sign IP assignments (founders and contractors)', 'Get an EIN and a company bank account', 'Form a Delaware C-corp if you plan to raise venture money'],
         seed: ['Get a 409A before granting options', 'Adopt an equity plan; the board approves every grant', 'Use the standard YC post-money SAFE', 'Keep one list of every side letter', 'Advisors: no titles, hours or deliverables', 'Keep the cap table current'],
-        seriesA: ['Reconcile the cap table with every SAFE', 'Board consents and minutes in order', 'IP chain of title complete', 'Data room organized', 'Size the option pool before the term sheet', 'Review the NVCA documents with counsel']
+        seriesA: ['Reconcile the cap table with every SAFE', 'Board consents and minutes in order', 'IP chain of title complete', 'Data room organized', 'Size the option pool before the term sheet', 'Review the NVCA documents with counsel'],
+        windDown: ['Check whether the company can pay everyone', 'Talk to any lender before announcing', 'Board and stockholder approval of a plan of dissolution', 'File Form 966 within 30 days', 'Close payroll and sales tax accounts in every state', 'Pay creditors and taxes before investors']
       };
-      const NAMES = { formation: 'Forming', seed: 'Pre-seed & seed', seriesA: 'Series A' };
+      const NAMES = { formation: 'Forming', seed: 'Pre-seed & seed', seriesA: 'Series A', windDown: 'Wind-down' };
       let stage = store.get('stage', 'all'); if (stage !== 'all' && !CHECK[stage]) stage = 'all';
       const done = store.get('done', {});
       const q = $('hb-q'), chapters = [...document.querySelectorAll('.hb-ch')];
@@ -566,8 +652,12 @@
       $('hb-ckswitch').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; store.set('ckstage', b.dataset.ck); if (CHECK[stage]) { setStage(b.dataset.ck); } else drawCheck(); });
       drawCounts(); setStage(stage);
 
+      // Fade chapters in as they scroll into view
+      const reveal = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); } }), { rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.rv').forEach(el => reveal.observe(el));
+
       // Open a topic from a link such as /handbook/#qsbs
-      const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') { if (el.hidden || el.closest('.hb-ch').hidden) { q.value = ''; setStage('all'); } el.open = true; el.scrollIntoView(); } };
+      const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.classList.contains('hb-ch') && el.hidden) { q.value = ''; setStage('all'); el.scrollIntoView(); } if (el && el.tagName === 'DETAILS') { if (el.hidden || el.closest('.hb-ch').hidden) { q.value = ''; setStage('all'); } el.open = true; el.scrollIntoView(); } };
       window.addEventListener('hashchange', openHash); openHash();
 
       // 83(b) deadline: reads 12/3/2026, 2026-12-03, Dec 3, 3 December, today
