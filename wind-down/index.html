@@ -12,19 +12,8 @@
     <link rel="stylesheet" href="/style.css" />
     <script>document.documentElement.classList.add('js')</script>
     <style>
-      .wd { --ease: cubic-bezier(.2,.8,.2,1); }
       .wd h2, .wd h3 { text-transform: none; letter-spacing: normal; }
       .wd section { scroll-margin-top: 130px; }
-      .wd-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 60px; font: 600 .95rem 'Outfit', sans-serif; letter-spacing: .02em; border: 2px solid transparent; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; }
-      .wd-btn i { font-style: normal; transition: transform .25s var(--ease); }
-      .wd-btn:hover { transform: translateY(-3px); }
-      .wd-btn:hover i { transform: translateX(5px); }
-      .wd-btn:active { transform: translateY(0) scale(.98); }
-      .wd-btn.p { background: var(--teal); color: #fff; box-shadow: 0 8px 24px rgba(58,140,140,.35); }
-      .wd-btn.p:hover { background: var(--teal-light); box-shadow: 0 14px 30px rgba(58,140,140,.45); }
-      .wd-btn.o { border-color: currentColor; color: inherit; background: transparent; }
-      .wd-btn.o:hover { background: rgba(255,255,255,.08); }
-      .wd-btn.n { background: var(--navy); color: #fff; }
 
       /* Hero */
       .wd-hero { padding: 130px 0 72px; background: radial-gradient(1200px 500px at 85% 10%, #17345A 0%, var(--navy) 60%); color: #fff; overflow: hidden; }
@@ -62,8 +51,6 @@
       .wd-sec.alt { background: var(--bg-alt); }
       .wd-h { font: 500 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 'Playfair Display', Georgia, serif; color: var(--navy); margin-bottom: 10px; }
       .wd-sub { color: var(--text-light); max-width: 56ch; margin-bottom: 36px; }
-      .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
-      .js .rv.in { opacity: 1; transform: none; }
 
       /* Process explorer */
       .wd-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 26px; }
@@ -101,11 +88,6 @@
       .wd-path > button:focus-visible { outline: 3px solid var(--teal); }
       .wd-path h3 { font: 600 1.08rem 'Outfit', sans-serif; color: var(--navy); }
       .wd-path p.when { color: var(--text-light); font-size: .93rem; line-height: 1.45; margin-top: 4px; }
-      .wd-pm { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-alt); display: grid; place-items: center; color: var(--navy); font-size: 1.2rem; transition: transform .35s var(--ease), background .3s, color .3s; }
-      .wd-path.open .wd-pm { transform: rotate(45deg); background: var(--teal); color: #fff; }
-      .wd-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
-      .wd-fold > div { overflow: hidden; }
-      .open > .wd-fold { grid-template-rows: 1fr; }
       .wd-path dl { margin: 0 22px 22px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 14px; font-size: .93rem; }
       .wd-path dt { color: var(--text-light); }
       .wd-path dd { margin: 0; color: var(--navy); font-weight: 500; }
@@ -227,8 +209,8 @@
             <h1>Close your company cleanly, with a lawyer in the room.</h1>
             <p class="lead2">One flat fee covers every filing, notice and payout, plus the legal advice that protects your board.</p>
             <div class="wd-ctas">
-              <a class="wd-btn p" href="#check">Take the 2-minute check <i>→</i></a>
-              <a class="wd-btn o" href="https://calendly.com/nebo-legal">Book a call</a>
+              <a class="nl-btn p" href="#check">Take the 2-minute check <i>→</i></a>
+              <a class="nl-btn o" href="https://calendly.com/nebo-legal">Book a call</a>
             </div>
             <div class="wd-count" id="count">
               <b id="count-n">—</b>
@@ -245,7 +227,7 @@
         </div>
       </nav>
 
-      <section class="wd-sec" id="process">
+      <section class="wd-sec paper" id="process">
         <div class="container">
           <h2 class="wd-h rv">How a wind-down runs</h2>
           <p class="wd-sub rv">Six steps over roughly two to three months for a funded Delaware company. Tap a step to see the work.</p>
@@ -260,6 +242,7 @@
           <h2 class="wd-h rv">Six ways out</h2>
           <p class="wd-sub rv">The right one depends on what you owe, what you own and who controls the process. Tap a card for details.</p>
           <div class="wd-paths" id="path-list"></div>
+          <div class="nl-note rv"><b>Ask a lawyer when…</b>the company can't pay everyone, a lender holds a lien, or a founder or investor wants to buy the IP.</div>
         </div>
       </section>
 
@@ -295,6 +278,7 @@
       <section class="wd-sec alt" id="faq">
         <div class="container">
           <h2 class="wd-h rv">Questions founders ask</h2>
+          <p class="wd-sub rv">More in the <a href="/handbook/#winding-down" style="color:var(--teal);font-weight:600">Founders Handbook: Winding down</a>.</p>
           <div class="wd-faq" id="faq-list"></div>
         </div>
       </section>
@@ -303,7 +287,7 @@
         <div class="container">
           <h2>Closing is a decision, not a failure.</h2>
           <p>A 30-minute call is free and confidential. We'll tell you the right path, the cost and what to do this month.</p>
-          <a class="wd-btn p" href="https://calendly.com/nebo-legal">Book a call <i>→</i></a>
+          <a class="nl-btn p" href="https://calendly.com/nebo-legal">Book a call <i>→</i></a>
         </div>
       </section>
     </main>
@@ -314,8 +298,11 @@
           <div class="footer-brand">Nebo <span style="opacity:0.5;font-weight:400">Legal</span></div>
           <div class="footer-links">
             <a href="/">Home</a>
+            <a href="/#services">Services</a>
             <a href="/handbook/">Handbook</a>
+            <a href="/wind-down/">Wind-downs</a>
             <a href="/blog/">Blog</a>
+            <a href="/#contact">Contact</a>
             <a href="/terms.html">Terms</a>
             <a href="/privacy.html">Privacy</a>
           </div>
@@ -417,8 +404,8 @@
         ['Chapter 11 or Subchapter V', 'A business worth saving or selling as a going concern', 'Management, with the court', '3–12 months', 'Coordinate with restructuring counsel'],
         ['Chapter 7', 'Deeply insolvent, or founders signed personal guarantees', 'A court trustee', '6+ months', 'Refer bankruptcy counsel, protect the directors']
       ];
-      $('path-list').innerHTML = PATHS.map(([n, b, c, t, r], i) => `<div class="wd-path rv" style="--d:${i % 3}"><button type="button" aria-expanded="false" aria-controls="pd-${i}"><span><h3>${n}</h3><p class="when">${b}</p></span><span class="wd-pm" aria-hidden="true">+</span></button>
-        <div class="wd-fold" id="pd-${i}"><div><dl><dt>Control</dt><dd>${c}</dd><dt>Timing</dt><dd>${t}</dd><dt>Our role</dt><dd>${r}</dd></dl></div></div></div>`).join('');
+      $('path-list').innerHTML = PATHS.map(([n, b, c, t, r], i) => `<div class="wd-path rv" style="--d:${i % 3}"><button type="button" aria-expanded="false" aria-controls="pd-${i}"><span><h3>${n}</h3><p class="when">${b}</p></span><span class="nl-pm" aria-hidden="true">+</span></button>
+        <div class="nl-fold" id="pd-${i}"><div><dl><dt>Control</dt><dd>${c}</dd><dt>Timing</dt><dd>${t}</dd><dt>Our role</dt><dd>${r}</dd></dl></div></div></div>`).join('');
       $('path-list').addEventListener('click', e => {
         const b = e.target.closest('.wd-path > button'); if (!b) return;
         const open = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open);
@@ -502,7 +489,7 @@
           const r = result(qs.a), p = PK[r.pk];
           body.innerHTML = `<div class="wd-res"><div class="lbl">Suggested package</div><div class="pk">${p[0]} <em id="res-price">${p[2] ? '$0' : 'Custom quote'}</em></div><div class="path">${r.path}</div>
             <div class="lbl">What we'd look at first</div><ul>${r.f.map((x, i) => `<li style="--i:${i}">${x}</li>`).join('')}</ul>
-            <div class="row"><a class="wd-btn p" href="https://calendly.com/nebo-legal">Talk it through, free <i>→</i></a><button type="button" class="wd-btn o" id="q-again">Start over</button></div></div>`;
+            <div class="row"><a class="nl-btn p" href="https://calendly.com/nebo-legal">Talk it through, free <i>→</i></a><button type="button" class="nl-btn o" id="q-again">Start over</button></div></div>`;
           drawPk(r.pk);
           if (p[2]) countUp($('res-price'), p[2]);
         } else {
@@ -542,11 +529,10 @@
         ['What do investors get for their taxes?', 'A 1099-DIV for payouts of $600 or more and a closing package showing the company is dissolved. Their CPA uses it to claim the loss, including §1244 ordinary loss where it applies.'],
         ['Can we just stop paying Delaware?', 'The state eventually voids the company, but taxes, penalties and payroll notices keep coming, and some can land on founders personally.']
       ];
-      $('faq-list').innerHTML = FAQ.map(([q, a], i) => `<div class="wd-qa"><button type="button" aria-expanded="false" aria-controls="fa-${i}">${q}<span class="wd-pm" aria-hidden="true">+</span></button><div class="wd-fold" id="fa-${i}"><div><p>${a}</p></div></div></div>`).join('');
+      $('faq-list').innerHTML = FAQ.map(([q, a], i) => `<div class="wd-qa"><button type="button" aria-expanded="false" aria-controls="fa-${i}">${q}<span class="nl-pm" aria-hidden="true">+</span></button><div class="nl-fold" id="fa-${i}"><div><p>${a}</p></div></div></div>`).join('');
       $('faq-list').addEventListener('click', e => {
         const b = e.target.closest('.wd-qa > button'); if (!b) return;
         const open = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', open);
-        b.querySelector('.wd-pm').style.transform = open ? 'rotate(45deg)' : '';
       });
 
       // Scroll reveal and active section in the jump bar
