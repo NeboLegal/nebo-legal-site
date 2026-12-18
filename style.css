@@ -1026,3 +1026,27 @@ html { overflow-y: scroll; }
   .nl-btn, .nl-btn i, .nl-pm, .nl-fold { transition: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }
+
+/* Founders Handbook feature on the home page */
+.hbf-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.hbf-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
+.hbf-meta { font-size: .9rem; color: var(--text-light); }
+.hbf-tiles { display: flex; gap: 10px; height: 340px; }
+.hbf-t { position: relative; flex: 1; min-width: 0; border-radius: 18px; overflow: hidden; border: 2px solid var(--navy); box-shadow: 0 5px 0 var(--navy); color: var(--navy); text-decoration: none;
+  background-color: var(--c); background-image: linear-gradient(color-mix(in srgb, var(--k) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--k) 18%, transparent) 1px, transparent 1px); background-size: 16px 16px;
+  transition: flex-grow .4s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); }
+.hbf-t svg { position: absolute; left: 50%; top: 18px; width: 64px; height: 64px; margin-left: -32px; transition: transform .3s var(--ease); }
+.hbf-t span { position: absolute; left: 14px; bottom: 16px; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 1rem 'Outfit', sans-serif; white-space: nowrap; }
+.hbf-t:hover, .hbf-t:focus-visible { flex-grow: 2.6; transform: translateY(-3px); box-shadow: 0 8px 0 var(--navy); }
+.hbf-t:hover svg, .hbf-t:focus-visible svg { transform: rotate(-6deg) scale(1.08); }
+.hbf-t:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 1024px) { .hbf-grid { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 640px) {
+  .hbf-tiles { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
+  .hbf-t { min-height: 84px; }
+  .hbf-t:last-child { grid-column: 1 / -1; }
+  .hbf-t svg { left: 12px; top: 50%; width: 44px; height: 44px; margin: -22px 0 0; }
+  .hbf-t span { writing-mode: horizontal-tb; transform: none; left: 64px; right: 10px; bottom: auto; top: 50%; translate: 0 -50%; white-space: normal; font-size: .92rem; line-height: 1.25; }
+  .hbf-t:hover, .hbf-t:focus-visible { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hbf-t, .hbf-t svg { transition: none; } }
