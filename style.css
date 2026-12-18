@@ -992,3 +992,7 @@ h3, .h3 {
 
 /* Prevent layout shift from scrollbar */
 html { overflow-y: scroll; }
+
+/* Wind-down link on the M&A & Exits card */
+.service-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; color: var(--teal); border-bottom: 2px solid transparent; transition: border-color var(--transition), gap var(--transition); }
+.service-link:hover, .service-link:focus-visible { border-color: var(--teal); gap: 10px; }
